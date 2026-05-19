@@ -122,12 +122,17 @@ function handle(ev) {
   }
   if (ev.kind === "run_end" || ev.kind === "run_error" || ev.kind === "done") {
     if (followMode) {
-      if (!followAnswered) {
-        setThinking(false);
-        addChat("agent", p.answer || "（本轮无文本回答，详见 Trace）");
-        followAnswered = true;
+      // A run_end WITHOUT followup:true is the original run's terminal being
+      // replayed into the follow-up stream — ignore it, wait for ours.
+      if (ev.kind === "run_end" && !p.followup) return;
+      if (followAnswered) { endFollow(); return; }
+      if (p.answer) {                       // the follow-up's own run_end
+        setThinking(false); addChat("agent", p.answer);
+        followAnswered = true; endFollow();
+      } else {
+        // race/edge: resolve the answer authoritatively from the trace
+        resolveFollowAnswer(currentSid);
       }
-      endFollow();
     } else {
       if (ev.kind === "run_error") $("status").textContent = "运行出错（已生成可诊断 trace）";
       finalize(currentSid);
@@ -237,10 +242,16 @@ async function replay(sid) {
   resetUI(); currentSid = sid; finalized = false;
   $("status").textContent = `回放 session=${sid}`;
   const tr = await (await fetch(`/api/trace/${sid}`)).json();
-  (tr.events || []).forEach((ev) => { seenTs.add(ev.ts); addTrace(ev);
+  (tr.events || []).forEach((ev) => {
+    seenTs.add(ev.ts);
+    if (ev.ts) lastEventTs = Math.max(lastEventTs, ev.ts);  // so a later
+    // follow-up streams with the correct ?since and the server does NOT
+    // replay this whole run (incl. its answer-less run_end) into it
+    addTrace(ev);
     if (ev.kind === "tool_call") setStep(ev.node, "active");
     if (ev.kind === "tool_result") setStep(ev.node, "done");
-    if (ev.kind === "tool_error") setStep(ev.node, "error"); });
+    if (ev.kind === "tool_error") setStep(ev.node, "error");
+  });
   finalized = false; await finalize(sid);
 }
 
@@ -333,6 +344,29 @@ function endFollow() {
   setThinking(false);
   $("chatSend").disabled = false;
   if (es) { es.close(); es = null; }
+}
+// Race-proof fallback: when the stream ends without us having caught the
+// answer, read it authoritatively from the trace (the last final_answer
+// AFTER the last followup_start = THIS turn's answer).
+async function resolveFollowAnswer(sid) {
+  let txt = null;
+  try {
+    const tr = await (await fetch(`/api/trace/${sid}`)).json();
+    const evs = tr.events || [];
+    let fu = -1;
+    for (let i = 0; i < evs.length; i++) if (evs[i].kind === "followup_start") fu = i;
+    for (let i = evs.length - 1; i > fu; i--) {
+      const e = evs[i], pl = e.payload || {};
+      if (e.kind === "final_answer" && pl.text) { txt = pl.text; break; }
+      if (e.kind === "run_end" && pl.answer) { txt = pl.answer; break; }
+    }
+  } catch (_) { /* fall through to generic message */ }
+  if (!followAnswered) {
+    setThinking(false);
+    addChat("agent", txt || "（本轮无文本回答，详见 Trace）");
+    followAnswered = true;
+  }
+  endFollow();
 }
 async function startFollow() {
   const q = $("chatInput").value.trim();
