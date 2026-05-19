@@ -23,4 +23,12 @@ CRITICAL rules:
   slug.
 - `confidence`: "high" only if ≥2 independent sources corroborate; "low" if a
   single weak source. `confidence_reason` states why in one clause.
+- Paint a FULL technical picture, evidence-bound (do not invent):
+  - `tech_directions`: ALL distinct broad areas the evidence supports
+    (e.g. ["RAG","AI Agent","LangGraph","评测"]), not just one — aim for
+    3-6 when the sources justify it.
+  - `keywords`: granular skills/tools/concepts seen in the evidence
+    (e.g. "向量检索","reranker","LangGraph 状态机","Function Calling",
+    "多智能体","RAG 评测","知识图谱") — these become the candidate's skill
+    map in the report. Only include terms grounded in the cited text.
 - Based on the provided sources ONLY. Do not use prior knowledge.

@@ -145,6 +145,7 @@ async function finalize(sid) {
     const run = await (await fetch(`/api/run/${sid}`)).json();
     if (run && run.report_md) {
       $("report").innerHTML = mdToHtml(run.report_md);
+      collapseAppendix();   // fold the long 来源附录 so 追问 isn't buried
       $("jsonView").textContent = run.result_json || "";
       $("dlMd").href = "data:text/markdown;charset=utf-8," +
         encodeURIComponent(run.report_md);
@@ -227,6 +228,8 @@ async function loadHistory() {
       runs.map((r) => `<option value="${r.session_id}">` +
         `${new Date(r.started_at * 1000).toLocaleString()} · ${r.status} · ` +
         `${(r.query || "").slice(0, 28)}</option>`).join("");
+    // keep the currently-viewed run selected (rebuild used to reset it)
+    sel.value = currentSid || "";
   } catch (_) {}
 }
 async function replay(sid) {
@@ -289,6 +292,24 @@ function mdToHtml(md) {
     out.push(`<p>${inlineMd(ln)}</p>`); i++;
   }
   return out.join("\n");
+}
+
+/* Fold the (often 20-40 item) 来源附录 into a <details> so the report stays
+   short and the follow-up box right after it is reachable without a long
+   scroll. */
+function collapseAppendix() {
+  const rep = $("report");
+  const h = [...rep.querySelectorAll("h2")].find(
+    (x) => x.textContent.includes("来源附录"));
+  if (!h) return;
+  const ul = h.nextElementSibling;
+  if (!ul || ul.tagName !== "UL") return;
+  const det = document.createElement("details");
+  const sum = document.createElement("summary");
+  sum.textContent = `来源附录（${ul.children.length} 条 · 点击展开）`;
+  det.appendChild(sum);
+  h.replaceWith(det);
+  det.appendChild(ul);
 }
 
 /* ---------- follow-up chat (session context · progressive disclosure) -- */

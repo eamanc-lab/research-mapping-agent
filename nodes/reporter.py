@@ -16,6 +16,15 @@ class ReportInput(BaseModel):
     """No arguments: assembles the report from the run context."""
 
 
+# human-readable provider names for the source appendix (not raw codes)
+_SOURCE_LABEL = {
+    "ddgs": "DuckDuckGo 网络",
+    "wikipedia": "维基百科",
+    "github": "GitHub API",
+    "mock": "离线示例数据",
+}
+
+
 def _methodology() -> str:
     return (
         "plan_research → search_web → extract_candidates（evidence-bound + "
@@ -104,7 +113,10 @@ def render_markdown(r: FinalReport) -> str:
             cites = " ".join(f"[{eid}]" for eid in d.evidence_ids) if d.evidence_ids else ""
             L.append(f"| {d.dimension} | {d.score:.0f} | {d.reason} {cites} |")
         if c.tech_directions:
-            L.append(f"\n**技术方向**：{', '.join(c.tech_directions)}")
+            L.append(f"\n**技术方向**：{' · '.join(c.tech_directions)}")
+        if c.keywords:
+            # granular skill/tool/concept tags — a fuller technical picture
+            L.append(f"\n**技能图谱**：{' · '.join(c.keywords)}")
         if c.representative_works:
             L.append("\n**代表作品**：")
             for w in c.representative_works:
@@ -137,6 +149,7 @@ def render_markdown(r: FinalReport) -> str:
     L.append("## 来源附录")
     for s in r.sources:
         title = (s.title or s.url).replace("[", "(").replace("]", ")")
-        L.append(f"- **[{s.id}]** [{title}]({s.url}) `({s.source_type})`")
+        label = _SOURCE_LABEL.get(s.source_type, s.source_type)
+        L.append(f"- **[{s.id}]** [{title}]({s.url}) — *经{label}检索*")
     L.append("")
     return "\n".join(L)

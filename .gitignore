@@ -12,11 +12,8 @@ venv/
 .pytest_cache/
 .mypy_cache/
 
-# --- runtime artifacts ---
-runs/*.db
-runs/*.db-*
-runs/*.json
-runs/*.md
+# --- runtime artifacts (db/json/md/png/wal/…); keep only the dir ---
+runs/*
 !runs/.gitkeep
 
 # --- os ---
