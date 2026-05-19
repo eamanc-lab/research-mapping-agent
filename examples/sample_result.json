@@ -1,0 +1,511 @@
+{
+  "query": "我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub、博客或公开项目",
+  "summary": "针对「我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub、博客或公开项目」共检索 7 个来源，去重并以 evidence-bound 方式抽取，经确定性引用校验与Reviewer 复核，最终推荐 5 位候选人：林清 (Lin Qing)、赵宇 (Zhao Yu)、孙绮 (Sun Qi)、罗一帆 (Luo Yifan)、韦然 (Wei Ran)。未通过复核者已剔除或降级，所有结论均带可溯源引用。",
+  "ranked_candidates": [
+    {
+      "candidate": {
+        "id": "gh:linqing-rag",
+        "name": "林清 (Lin Qing)",
+        "handle": "gh:linqing-rag",
+        "tech_directions": [
+          "RAG",
+          "AI Agent"
+        ],
+        "keywords": [
+          "rag",
+          "retrieval",
+          "reranker",
+          "evaluation"
+        ],
+        "representative_works": [
+          {
+            "name": "ragline",
+            "url": "https://github.com/linqing-rag/ragline",
+            "description": "模块化 RAG 框架，内置评测与 reranker"
+          },
+          {
+            "name": "rag-evals",
+            "url": "https://github.com/linqing-rag/rag-evals",
+            "description": "RAG 召回/忠实度评测集"
+          }
+        ],
+        "public_links": [
+          "https://github.com/linqing-rag",
+          "https://linqing.dev/blog"
+        ],
+        "evidence": [
+          {
+            "source_id": "S1",
+            "quote": "linqing-rag/ragline: a modular RAG framework with built-in faithfulness eval, 2.1k stars, 480 commits in the last year, tests and docs present.",
+            "url": "https://github.com/linqing-rag/ragline"
+          }
+        ],
+        "risks": [
+          "框架更新快，API 仍在演进"
+        ],
+        "confidence": "medium",
+        "confidence_reason": "单一 mock 源佐证，置信中等"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 74.0,
+          "reason": "由信号推断：direction_match",
+          "evidence_ids": [
+            "S1"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 80.0,
+          "reason": "由信号推断：engineering_depth",
+          "evidence_ids": [
+            "S1"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 85.0,
+          "reason": "由信号推断：risk_management",
+          "evidence_ids": [
+            "S1"
+          ]
+        },
+        {
+          "dimension": "work_habits",
+          "score": 74.0,
+          "reason": "由信号推断：work_habits",
+          "evidence_ids": [
+            "S1"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 81.2,
+          "reason": "由信号推断：influence_evidence",
+          "evidence_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "weighted_total": 74.66,
+      "rank": 1,
+      "recommendation_reason": "林清 (Lin Qing) 在 RAG, AI Agent 方向有公开作品佐证。（置信门控 ×0.95：medium 置信/证据有限）"
+    },
+    {
+      "candidate": {
+        "id": "gh:zhao-agent",
+        "name": "赵宇 (Zhao Yu)",
+        "handle": "gh:zhao-agent",
+        "tech_directions": [
+          "AI Agent",
+          "LangGraph"
+        ],
+        "keywords": [
+          "agent",
+          "langgraph",
+          "state machine",
+          "orchestration"
+        ],
+        "representative_works": [
+          {
+            "name": "flowmind",
+            "url": "https://github.com/zhao-agent/flowmind",
+            "description": "基于状态机的多智能体编排库，LangGraph 风格"
+          },
+          {
+            "name": "flowmind-examples",
+            "url": "https://github.com/zhao-agent/flowmind-examples",
+            "description": "可运行的 agent 编排示例集"
+          }
+        ],
+        "public_links": [
+          "https://github.com/zhao-agent",
+          "https://zhaoyu.tech"
+        ],
+        "evidence": [
+          {
+            "source_id": "S2",
+            "quote": "zhao-agent/flowmind: a state-machine multi-agent orchestration library, 1.6k stars, active issues with timely maintainer replies.",
+            "url": "https://github.com/zhao-agent/flowmind"
+          }
+        ],
+        "risks": [
+          "单一维护者，巴士因子较低"
+        ],
+        "confidence": "medium",
+        "confidence_reason": "单一 mock 源佐证，置信中等"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 74.0,
+          "reason": "由信号推断：direction_match",
+          "evidence_ids": [
+            "S2"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 80.0,
+          "reason": "由信号推断：engineering_depth",
+          "evidence_ids": [
+            "S2"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 85.0,
+          "reason": "由信号推断：risk_management",
+          "evidence_ids": [
+            "S2"
+          ]
+        },
+        {
+          "dimension": "work_habits",
+          "score": 68.0,
+          "reason": "由信号推断：work_habits",
+          "evidence_ids": [
+            "S2"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 70.2,
+          "reason": "由信号推断：influence_evidence",
+          "evidence_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "weighted_total": 71.72,
+      "rank": 2,
+      "recommendation_reason": "赵宇 (Zhao Yu) 在 AI Agent, LangGraph 方向有公开作品佐证。（置信门控 ×0.95：medium 置信/证据有限）"
+    },
+    {
+      "candidate": {
+        "id": "gh:sunqi-tools",
+        "name": "孙绮 (Sun Qi)",
+        "handle": "gh:sunqi-tools",
+        "tech_directions": [
+          "AI Agent",
+          "Tool Use"
+        ],
+        "keywords": [
+          "function calling",
+          "tool use",
+          "schema",
+          "pydantic"
+        ],
+        "representative_works": [
+          {
+            "name": "toolforge",
+            "url": "https://github.com/sunqi-tools/toolforge",
+            "description": "从 Pydantic 模型自动生成 function-calling schema 的库"
+          }
+        ],
+        "public_links": [
+          "https://github.com/sunqi-tools",
+          "https://sunqi.dev"
+        ],
+        "evidence": [
+          {
+            "source_id": "S5",
+            "quote": "sunqi-tools/toolforge: auto-generates function-calling schemas from Pydantic models, 1.1k stars, strong test suite.",
+            "url": "https://github.com/sunqi-tools/toolforge"
+          }
+        ],
+        "risks": [
+          "与具体框架耦合度需评估"
+        ],
+        "confidence": "medium",
+        "confidence_reason": "单一 mock 源佐证，置信中等"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 74.0,
+          "reason": "由信号推断：direction_match",
+          "evidence_ids": [
+            "S5"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 65.0,
+          "reason": "由信号推断：engineering_depth",
+          "evidence_ids": [
+            "S5"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 85.0,
+          "reason": "由信号推断：risk_management",
+          "evidence_ids": [
+            "S5"
+          ]
+        },
+        {
+          "dimension": "work_habits",
+          "score": 66.5,
+          "reason": "由信号推断：work_habits",
+          "evidence_ids": [
+            "S5"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 57.6,
+          "reason": "由信号推断：influence_evidence",
+          "evidence_ids": [
+            "S5"
+          ]
+        }
+      ],
+      "weighted_total": 65.55,
+      "rank": 3,
+      "recommendation_reason": "孙绮 (Sun Qi) 在 AI Agent, Tool Use 方向有公开作品佐证。（置信门控 ×0.95：medium 置信/证据有限）"
+    },
+    {
+      "candidate": {
+        "id": "gh:luo-vecdb",
+        "name": "罗一帆 (Luo Yifan)",
+        "handle": "gh:luo-vecdb",
+        "tech_directions": [
+          "RAG",
+          "Retrieval"
+        ],
+        "keywords": [
+          "hybrid retrieval",
+          "bm25",
+          "dense",
+          "vector"
+        ],
+        "representative_works": [
+          {
+            "name": "hybrid-retrieval",
+            "url": "https://github.com/luo-vecdb/hybrid-retrieval",
+            "description": "BM25 + dense 混合检索与两段式排序"
+          }
+        ],
+        "public_links": [
+          "https://github.com/luo-vecdb"
+        ],
+        "evidence": [
+          {
+            "source_id": "S7",
+            "quote": "luo-vecdb/hybrid-retrieval: BM25+dense hybrid retrieval with two-stage ranking, 1.4k stars, benchmark scripts included.",
+            "url": "https://github.com/luo-vecdb/hybrid-retrieval"
+          }
+        ],
+        "risks": [
+          "主要为研究原型，生产化程度一般"
+        ],
+        "confidence": "medium",
+        "confidence_reason": "单一 mock 源佐证，置信中等"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 74.0,
+          "reason": "由信号推断：direction_match",
+          "evidence_ids": [
+            "S7"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 65.0,
+          "reason": "由信号推断：engineering_depth",
+          "evidence_ids": [
+            "S7"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 85.0,
+          "reason": "由信号推断：risk_management",
+          "evidence_ids": [
+            "S7"
+          ]
+        },
+        {
+          "dimension": "work_habits",
+          "score": 50.5,
+          "reason": "由信号推断：work_habits",
+          "evidence_ids": [
+            "S7"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 64.4,
+          "reason": "由信号推断：influence_evidence",
+          "evidence_ids": [
+            "S7"
+          ]
+        }
+      ],
+      "weighted_total": 64.56,
+      "rank": 4,
+      "recommendation_reason": "罗一帆 (Luo Yifan) 在 RAG, Retrieval 方向有公开作品佐证。（置信门控 ×0.95：medium 置信/证据有限）"
+    },
+    {
+      "candidate": {
+        "id": "gh:wei-prompt",
+        "name": "韦然 (Wei Ran)",
+        "handle": "gh:wei-prompt",
+        "tech_directions": [
+          "Prompt Engineering",
+          "AI Agent"
+        ],
+        "keywords": [
+          "prompt",
+          "evaluation",
+          "guardrails"
+        ],
+        "representative_works": [
+          {
+            "name": "prompt-lab",
+            "url": "https://github.com/wei-prompt/prompt-lab",
+            "description": "提示词实验与守护栏（结构化校验）工具"
+          }
+        ],
+        "public_links": [
+          "https://github.com/wei-prompt",
+          "https://weiran.blog"
+        ],
+        "evidence": [
+          {
+            "source_id": "S6",
+            "quote": "wei-prompt/prompt-lab: prompt experimentation with structured-output guardrails, 860 stars, active blog with engineering write-ups.",
+            "url": "https://github.com/wei-prompt/prompt-lab"
+          }
+        ],
+        "risks": [
+          "项目以个人实验为主，团队协作记录少"
+        ],
+        "confidence": "medium",
+        "confidence_reason": "单一 mock 源佐证，置信中等"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 74.0,
+          "reason": "由信号推断：direction_match",
+          "evidence_ids": [
+            "S6"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 65.0,
+          "reason": "由信号推断：engineering_depth",
+          "evidence_ids": [
+            "S6"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 85.0,
+          "reason": "由信号推断：risk_management",
+          "evidence_ids": [
+            "S6"
+          ]
+        },
+        {
+          "dimension": "work_habits",
+          "score": 63.0,
+          "reason": "由信号推断：work_habits",
+          "evidence_ids": [
+            "S6"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 51.0,
+          "reason": "由信号推断：influence_evidence",
+          "evidence_ids": [
+            "S6"
+          ]
+        }
+      ],
+      "weighted_total": 63.79,
+      "rank": 5,
+      "recommendation_reason": "韦然 (Wei Ran) 在 Prompt Engineering, AI Agent 方向有公开作品佐证。（置信门控 ×0.95：medium 置信/证据有限）"
+    }
+  ],
+  "methodology": "plan_research → search_web → extract_candidates（evidence-bound + 确定性引用校验）→ score_and_rank（LLM 出维度子分 + 代码加权聚合）→ review_candidates（确定性引用校验 + 跨模型 Reviewer）→ write_report",
+  "risks": [
+    "同名混淆",
+    "单一来源不足以佐证",
+    "活跃度可能已过时",
+    "当前为 mock 模式：示例数据，非真实联网检索。配置 DASHSCOPE_API_KEY 后为真实结果。"
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://github.com/linqing-rag/ragline",
+      "title": "林清 (Lin Qing)",
+      "snippet": "linqing-rag/ragline: a modular RAG framework with built-in faithfulness eval, 2.1k stars, 480 commits in the last year, tests and docs present.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:linqing-rag\", \"name\": \"林清 (Lin Qing)\", \"handle\": \"gh:linqing-rag\", \"url\": \"https://github.com/linqing-rag/ragline\", \"tech_directions\": [\"RAG\", \"AI Agent\"], \"keywords\": [\"rag\", \"retrieval\", \"reranker\", \"evaluation\"], \"works\": [{\"name\": \"ragline\", \"url\": \"https://github.com/linqing-rag/ragline\", \"description\": \"模块化 RAG 框架，内置评测与 reranker\"}, {\"name\": \"rag-evals\", \"url\": \"https://github.com/linqing-rag/rag-evals\", \"description\": \"RAG 召回/忠实度评测集\"}], \"links\": [\"https://github.com/linqing-rag\", \"https://linqing.dev/blog\"], \"evidence_quote\": \"linqing-rag/ragline: a modular RAG framework with built-in faithfulness eval, 2.1k stars, 480 commits in the last year, tests and docs present.\", \"risks\": [\"框架更新快，API 仍在演进\"], \"signals\": {\"stars\": 2100, \"followers\": 560, \"commits_last_year\": 480, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
+      "fetched_at": ""
+    },
+    {
+      "id": "S2",
+      "url": "https://github.com/zhao-agent/flowmind",
+      "title": "赵宇 (Zhao Yu)",
+      "snippet": "zhao-agent/flowmind: a state-machine multi-agent orchestration library, 1.6k stars, active issues with timely maintainer replies.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:zhao-agent\", \"name\": \"赵宇 (Zhao Yu)\", \"handle\": \"gh:zhao-agent\", \"url\": \"https://github.com/zhao-agent/flowmind\", \"tech_directions\": [\"AI Agent\", \"LangGraph\"], \"keywords\": [\"agent\", \"langgraph\", \"state machine\", \"orchestration\"], \"works\": [{\"name\": \"flowmind\", \"url\": \"https://github.com/zhao-agent/flowmind\", \"description\": \"基于状态机的多智能体编排库，LangGraph 风格\"}, {\"name\": \"flowmind-examples\", \"url\": \"https://github.com/zhao-agent/flowmind-examples\", \"description\": \"可运行的 agent 编排示例集\"}], \"links\": [\"https://github.com/zhao-agent\", \"https://zhaoyu.tech\"], \"evidence_quote\": \"zhao-agent/flowmind: a state-machine multi-agent orchestration library, 1.6k stars, active issues with timely maintainer replies.\", \"risks\": [\"单一维护者，巴士因子较低\"], \"signals\": {\"stars\": 1600, \"followers\": 410, \"commits_last_year\": 360, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
+      "fetched_at": ""
+    },
+    {
+      "id": "S3",
+      "url": "https://github.com/muyan-cc/claude-code-kit",
+      "title": "沐岩 (Mu Yan)",
+      "snippet": "muyan-cc/claude-code-kit: a curated Claude Code skills & hooks toolkit, 980 stars, thorough README, weekly releases.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:muyan-cc\", \"name\": \"沐岩 (Mu Yan)\", \"handle\": \"gh:muyan-cc\", \"url\": \"https://github.com/muyan-cc/claude-code-kit\", \"tech_directions\": [\"Claude Code\", \"AI Agent\"], \"keywords\": [\"claude code\", \"skills\", \"tooling\", \"cli\"], \"works\": [{\"name\": \"claude-code-kit\", \"url\": \"https://github.com/muyan-cc/claude-code-kit\", \"description\": \"Claude Code skill/hook 工具集与最佳实践\"}], \"links\": [\"https://github.com/muyan-cc\", \"https://muyan.io\"], \"evidence_quote\": \"muyan-cc/claude-code-kit: a curated Claude Code skills & hooks toolkit, 980 stars, thorough README, weekly releases.\", \"risks\": [\"领域较新，长期价值待观察\"], \"signals\": {\"stars\": 980, \"followers\": 230, \"commits_last_year\": 300, \"has_tests\": false, \"has_docs\": true, \"issue_response\": \"good\"}}",
+      "fetched_at": ""
+    },
+    {
+      "id": "S4",
+      "url": "https://github.com/chen-llmops/agent-eval",
+      "title": "陈墨 (Chen Mo)",
+      "snippet": "chen-llmops/agent-eval: an agent regression-evaluation framework with rubric support, 720 stars, CI and tests configured.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:chen-llmops\", \"name\": \"陈墨 (Chen Mo)\", \"handle\": \"gh:chen-llmops\", \"url\": \"https://github.com/chen-llmops/agent-eval\", \"tech_directions\": [\"AI Agent\", \"Evaluation\", \"RAG\"], \"keywords\": [\"agent\", \"evaluation\", \"rubric\", \"regression\"], \"works\": [{\"name\": \"agent-eval\", \"url\": \"https://github.com/chen-llmops/agent-eval\", \"description\": \"Agent 任务回归评测框架，支持 rubric 与对比实验\"}], \"links\": [\"https://github.com/chen-llmops\"], \"evidence_quote\": \"chen-llmops/agent-eval: an agent regression-evaluation framework with rubric support, 720 stars, CI and tests configured.\", \"risks\": [\"文档偏薄，上手成本中等\"], \"signals\": {\"stars\": 720, \"followers\": 150, \"commits_last_year\": 240, \"has_tests\": true, \"has_docs\": false, \"issue_response\": \"slow\"}}",
+      "fetched_at": ""
+    },
+    {
+      "id": "S5",
+      "url": "https://github.com/sunqi-tools/toolforge",
+      "title": "孙绮 (Sun Qi)",
+      "snippet": "sunqi-tools/toolforge: auto-generates function-calling schemas from Pydantic models, 1.1k stars, strong test suite.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:sunqi-tools\", \"name\": \"孙绮 (Sun Qi)\", \"handle\": \"gh:sunqi-tools\", \"url\": \"https://github.com/sunqi-tools/toolforge\", \"tech_directions\": [\"AI Agent\", \"Tool Use\"], \"keywords\": [\"function calling\", \"tool use\", \"schema\", \"pydantic\"], \"works\": [{\"name\": \"toolforge\", \"url\": \"https://github.com/sunqi-tools/toolforge\", \"description\": \"从 Pydantic 模型自动生成 function-calling schema 的库\"}], \"links\": [\"https://github.com/sunqi-tools\", \"https://sunqi.dev\"], \"evidence_quote\": \"sunqi-tools/toolforge: auto-generates function-calling schemas from Pydantic models, 1.1k stars, strong test suite.\", \"risks\": [\"与具体框架耦合度需评估\"], \"signals\": {\"stars\": 1100, \"followers\": 280, \"commits_last_year\": 330, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
+      "fetched_at": ""
+    },
+    {
+      "id": "S6",
+      "url": "https://github.com/wei-prompt/prompt-lab",
+      "title": "韦然 (Wei Ran)",
+      "snippet": "wei-prompt/prompt-lab: prompt experimentation with structured-output guardrails, 860 stars, active blog with engineering write-ups.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:wei-prompt\", \"name\": \"韦然 (Wei Ran)\", \"handle\": \"gh:wei-prompt\", \"url\": \"https://github.com/wei-prompt/prompt-lab\", \"tech_directions\": [\"Prompt Engineering\", \"AI Agent\"], \"keywords\": [\"prompt\", \"evaluation\", \"guardrails\"], \"works\": [{\"name\": \"prompt-lab\", \"url\": \"https://github.com/wei-prompt/prompt-lab\", \"description\": \"提示词实验与守护栏（结构化校验）工具\"}], \"links\": [\"https://github.com/wei-prompt\", \"https://weiran.blog\"], \"evidence_quote\": \"wei-prompt/prompt-lab: prompt experimentation with structured-output guardrails, 860 stars, active blog with engineering write-ups.\", \"risks\": [\"项目以个人实验为主，团队协作记录少\"], \"signals\": {\"stars\": 860, \"followers\": 190, \"commits_last_year\": 260, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
+      "fetched_at": ""
+    },
+    {
+      "id": "S7",
+      "url": "https://github.com/luo-vecdb/hybrid-retrieval",
+      "title": "罗一帆 (Luo Yifan)",
+      "snippet": "luo-vecdb/hybrid-retrieval: BM25+dense hybrid retrieval with two-stage ranking, 1.4k stars, benchmark scripts included.",
+      "source_type": "mock",
+      "raw_text": "{\"id\": \"gh:luo-vecdb\", \"name\": \"罗一帆 (Luo Yifan)\", \"handle\": \"gh:luo-vecdb\", \"url\": \"https://github.com/luo-vecdb/hybrid-retrieval\", \"tech_directions\": [\"RAG\", \"Retrieval\"], \"keywords\": [\"hybrid retrieval\", \"bm25\", \"dense\", \"vector\"], \"works\": [{\"name\": \"hybrid-retrieval\", \"url\": \"https://github.com/luo-vecdb/hybrid-retrieval\", \"description\": \"BM25 + dense 混合检索与两段式排序\"}], \"links\": [\"https://github.com/luo-vecdb\"], \"evidence_quote\": \"luo-vecdb/hybrid-retrieval: BM25+dense hybrid retrieval with two-stage ranking, 1.4k stars, benchmark scripts included.\", \"risks\": [\"主要为研究原型，生产化程度一般\"], \"signals\": {\"stars\": 1400, \"followers\": 320, \"commits_last_year\": 210, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"slow\"}}",
+      "fetched_at": ""
+    }
+  ]
+}

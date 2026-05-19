@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Central configuration. NOTHING about the model/provider is hardcoded in code;
+# swap a provider here or add a new one by implementing core/llm/base.LLMClient.
+# ---------------------------------------------------------------------------
+
+llm:
+  # Main agent loop. provider ∈ {qwen, openai, mock}
+  main:
+    provider: qwen
+    model: qwen-plus
+    temperature: 0.2
+    # structured outputs (ranker scores N candidates × 5 dims with reasons)
+    # blow past 2048 and get truncated → invalid JSON. 4096 + terse prompt
+    # + repair bump (core/llm/utils) keeps it safe at bounded cost.
+    max_tokens: 4096
+  # Reviewer runs on a DIFFERENT provider on purpose: a model should not grade
+  # its own hallucinations (cross-model verification).
+  reviewer:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.0
+    max_tokens: 1536
+  # Ordered fallback chain for the main client (used by FallbackDecorator).
+  fallback:
+    - provider: qwen
+      model: qwen-turbo
+    - provider: mock
+      model: mock-1
+
+agent:
+  max_rounds: 8                 # hard cap on the ReAct loop
+  follow_up_max_rounds: 6       # hard cap for a conversational follow-up turn
+  tool_result_max_chars: 8000   # truncate tool results fed back to the model
+  dead_loop_threshold: 2        # N consecutive identical tool calls -> force text
+
+retry:
+  max_attempts: 3               # per LLM call, exponential backoff
+  base_delay: 1.0
+
+search:
+  default_top_k: 6
+  cache_ttl_hours: 24
+  providers: [ddgs, wikipedia, github]   # order = preference
+  max_sources_per_extract: 24            # hard cap of sources sent to the
+                                         # extractor LLM (real search returns
+                                         # 100+; unbounded => context 400)
+  max_total_sources: 80                  # cap sources retained per run
+  extract_batch_size: 6                  # extractor processes sources in small
+                                         # batches; a batch that trips content
+                                         # moderation / fails is skipped, not fatal
+
+github:
+  token_env: GITHUB_TOKEN
+
+# Ranking rubric. Weights must sum to 1.0 (validated at load). Confidence is
+# orthogonal: it gates/down-ranks, it does not enter the weighted sum.
+scoring:
+  weights:
+    direction_match: 0.25       # fit to AI Agent / RAG / LangGraph / Claude Code
+    engineering_depth: 0.25     # project depth, code-quality signals
+    risk_management: 0.15       # tests, error handling, edge-case awareness
+    work_habits: 0.15           # commit cadence, docs, responsiveness, consistency
+    influence_evidence: 0.20    # stars / followers / blog / talks (also evidence strength)
+
+trace:
+  db_path: runs/trace.db

@@ -1,0 +1,23 @@
+# --- secrets & local config ---
+.env
+**/.claude/settings.local.json
+.claude/
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# --- runtime artifacts ---
+runs/*.db
+runs/*.db-*
+runs/*.json
+runs/*.md
+!runs/.gitkeep
+
+# --- os ---
+.DS_Store
