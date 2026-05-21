@@ -5,11 +5,13 @@ the reviewer asks for more evidence)."""
 
 from core.tool import ToolRegistry
 from nodes.extractor import extract_candidates
+from nodes.outreach import compose_outreach
 from nodes.planner import plan_research
 from nodes.ranker import score_and_rank
 from nodes.reporter import render_markdown, write_report
 from nodes.reviewer import review_candidates
 from nodes.searcher import search_web
+from nodes.translator import translate_report
 
 __all__ = ["build_registry", "render_markdown"]
 
@@ -22,4 +24,6 @@ def build_registry() -> ToolRegistry:
         score_and_rank,
         review_candidates,
         write_report,
+        translate_report,
+        compose_outreach,
     )
