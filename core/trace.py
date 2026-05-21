@@ -55,46 +55,65 @@ CREATE INDEX IF NOT EXISTS idx_event_session ON event(session_id);
 
 
 class TraceStore:
+    """One SQLite connection PER THREAD (the web server runs each run/followup
+    on its own daemon thread). A single shared connection with unlocked reads
+    was a real concurrency hazard; WAL + a per-thread connection lets readers
+    run concurrently while a process-wide lock serializes writers (so two
+    threads never hit "database is locked")."""
+
     def __init__(self, db_path: str) -> None:
         Path(db_path).parent.mkdir(parents=True, exist_ok=True)
-        self._db = sqlite3.connect(db_path, check_same_thread=False)
-        self._db.execute("PRAGMA journal_mode=WAL")
-        self._db.executescript(_SCHEMA)
-        # safe migration for pre-existing trace.db files
-        try:
-            self._db.execute("ALTER TABLE run ADD COLUMN conversation_json TEXT")
-        except sqlite3.OperationalError:
-            pass
-        self._db.commit()
+        self._db_path = db_path
+        self._local = threading.local()
         self._lock = threading.Lock()
         # session_id -> set of live subscriber queues (SSE)
         self._subs: dict[str, set[queue.Queue]] = {}
+        self._conn()  # bootstrap: create schema / run migration once
+
+    def _new_conn(self) -> sqlite3.Connection:
+        c = sqlite3.connect(self._db_path, check_same_thread=False, timeout=30.0)
+        c.execute("PRAGMA journal_mode=WAL")
+        c.execute("PRAGMA busy_timeout=30000")
+        c.executescript(_SCHEMA)
+        try:  # safe migration for pre-existing trace.db files
+            c.execute("ALTER TABLE run ADD COLUMN conversation_json TEXT")
+        except sqlite3.OperationalError:
+            pass
+        c.commit()
+        return c
+
+    def _conn(self) -> sqlite3.Connection:
+        c = getattr(self._local, "conn", None)
+        if c is None:
+            c = self._new_conn()
+            self._local.conn = c
+        return c
 
     # -- runs -------------------------------------------------------------- #
     def create_run(self, session_id: str, query: str, mock_mode: bool = False) -> None:
         with self._lock:
-            self._db.execute(
+            self._conn().execute(
                 "INSERT OR REPLACE INTO run(session_id,query,status,mock_mode,started_at)"
                 " VALUES(?,?,?,?,?)",
                 (session_id, query, "running", int(mock_mode), time.time()),
             )
-            self._db.commit()
+            self._conn().commit()
 
     def finish_run(self, session_id: str, status: str, report_md: str, result_json: str) -> None:
         with self._lock:
-            self._db.execute(
+            self._conn().execute(
                 "UPDATE run SET status=?,finished_at=?,report_md=?,result_json=? WHERE session_id=?",
                 (status, time.time(), report_md, result_json, session_id),
             )
-            self._db.commit()
+            self._conn().commit()
 
     def get_run(self, session_id: str) -> dict[str, Any] | None:
-        cur = self._db.execute("SELECT * FROM run WHERE session_id=?", (session_id,))
+        cur = self._conn().execute("SELECT * FROM run WHERE session_id=?", (session_id,))
         row = cur.fetchone()
         return self._row(cur, row) if row else None
 
     def list_runs(self, limit: int = 50) -> list[dict[str, Any]]:
-        cur = self._db.execute(
+        cur = self._conn().execute(
             "SELECT session_id,query,status,mock_mode,started_at,finished_at"
             " FROM run ORDER BY started_at DESC LIMIT ?",
             (limit,),
@@ -118,7 +137,7 @@ class TraceStore:
         source: str,
     ) -> None:
         with self._lock:
-            self._db.execute(
+            self._conn().execute(
                 "INSERT INTO llm_call_log(session_id,round_no,node,provider,model,"
                 "request_json,response_json,finish_reason,prompt_tokens,completion_tokens,"
                 "total_tokens,cached_tokens,latency_ms,error,source,created_at)"
@@ -133,10 +152,10 @@ class TraceStore:
                     latency_ms, error, source, time.time(),
                 ),
             )
-            self._db.commit()
+            self._conn().commit()
 
     def get_llm_calls(self, session_id: str) -> list[dict[str, Any]]:
-        cur = self._db.execute(
+        cur = self._conn().execute(
             "SELECT * FROM llm_call_log WHERE session_id=? ORDER BY id", (session_id,)
         )
         return [self._row(cur, r) for r in cur.fetchall()]
@@ -144,21 +163,21 @@ class TraceStore:
     def get_llm_call(self, call_id: int) -> dict[str, Any] | None:
         """One call, full untruncated request/response — backs the trace
         detail/replay modal (challenge: 看日志 / 回测)."""
-        cur = self._db.execute("SELECT * FROM llm_call_log WHERE id=?", (call_id,))
+        cur = self._conn().execute("SELECT * FROM llm_call_log WHERE id=?", (call_id,))
         row = cur.fetchone()
         return self._row(cur, row) if row else None
 
     # -- conversation transcript (session continuity / follow-up) ---------- #
     def save_conversation(self, session_id: str, messages: list[dict[str, Any]]) -> None:
         with self._lock:
-            self._db.execute(
+            self._conn().execute(
                 "UPDATE run SET conversation_json=? WHERE session_id=?",
                 (json.dumps(messages, ensure_ascii=False, default=str), session_id),
             )
-            self._db.commit()
+            self._conn().commit()
 
     def get_conversation(self, session_id: str) -> list[dict[str, Any]] | None:
-        cur = self._db.execute(
+        cur = self._conn().execute(
             "SELECT conversation_json FROM run WHERE session_id=?", (session_id,)
         )
         row = cur.fetchone()
@@ -173,11 +192,30 @@ class TraceStore:
             "kind": kind, "node": node, "payload": payload,
         }
         with self._lock:
-            self._db.execute(
+            self._conn().execute(
                 "INSERT INTO event(session_id,ts,kind,node,payload_json) VALUES(?,?,?,?,?)",
                 (session_id, ev["ts"], kind, node, json.dumps(payload, ensure_ascii=False, default=str)),
             )
-            self._db.commit()
+            self._conn().commit()
+            subs = list(self._subs.get(session_id, set()))
+        for q in subs:
+            try:
+                q.put_nowait(ev)
+            except queue.Full:
+                pass
+
+    def publish_ephemeral(self, session_id: str, kind: str, node: str,
+                          payload: dict[str, Any]) -> None:
+        """Fan a transient event out to live SSE subscribers WITHOUT
+        persisting it. Used for streamed token deltas: one INSERT+commit per
+        token would thrash SQLite and bloat the trace for zero replay value —
+        the authoritative full text is still persisted (the `final_answer`
+        event + the LoggingDecorator's llm_call_log row), so history/replay
+        reconstruction is unaffected. A client that reconnects mid-stream just
+        misses the typewriter and sees the final text instead."""
+        ev = {"session_id": session_id, "ts": time.time(),
+              "kind": kind, "node": node, "payload": payload}
+        with self._lock:
             subs = list(self._subs.get(session_id, set()))
         for q in subs:
             try:
@@ -186,7 +224,7 @@ class TraceStore:
                 pass
 
     def get_events(self, session_id: str) -> list[dict[str, Any]]:
-        cur = self._db.execute(
+        cur = self._conn().execute(
             "SELECT ts,kind,node,payload_json FROM event WHERE session_id=? ORDER BY id",
             (session_id,),
         )
