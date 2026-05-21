@@ -47,21 +47,11 @@ trace 都落到 SQLite，整轮可在 UI 重放（见 [可观测性 / Trace](#�
 
 ![候选人推荐报告 · 联系话术 HITL launcher](docs/screenshots/agent_recommend.png)
 
-这张截图佐证题目加分项「**Human-in-the-loop：生成联系话术或发送邮件前需要用户确认**」**真的做了显式 UI 入口**，不是埋在追问框里靠用户猜口令：
+这张截图佐证题目加分项「**Human-in-the-loop：生成联系话术或发送邮件前需要用户确认**」**做了显式 UI 入口**而非埋在追问框里：
 
-- **「联系话术（HITL）」面板**：报告落地后 4 位候选人 × 3 个 channel（email / github / linkedin）
-  一键起草——channel 决定语气与长度（email ≤ 220 字含 Subject，DM ≤ 140 字）
-- **默认 `approved=False`**：起草后弹出**琥珀色待审草稿卡片**（见 agent_demo.png），
-  用户审阅文字 / 直接编辑 / 点「**✅ 确认草稿 · 写入最终报告**」之后，
-  才被 reporter 写进报告「联系话术（人工已确认）」节 +
-  `result.json.outreach[id].approved=true`。**未确认的草稿绝不入报告**——
-  这就是 HITL 闭环在工程上的硬定义
-- **草稿用自然链接而非内部 `[S#]` 标记**：邮件是要被复制出去发给候选人的，
-  `S24` 这种是工程内部 source id 对外人无意义；prompt 强制让 LLM 用
-  `[作品名](URL)` 这种 Markdown 链接，「所见即所发」。报告内部的 `[S#]`
-  仍保留作为可溯源 cite-chip（点击展开证据），与对外发送的草稿是两套语义
-- **底部边界声明**：「本工程不真实发送邮件 — `确认草稿`只是把它写进最终报告 +
-  `result.json.outreach[id]`（approved=true）」——工程边界对评审说清楚，不假装"已发送"
+- **候选 × channel 矩阵**：4 位候选人 × 3 个 channel（email / github / linkedin）一键起草；channel 决定长度（email ≤ 220 字含 Subject，DM ≤ 140 字）
+- **`approved=False` 默认 + 一键确认才写报告**：起草后弹琥珀色待审 card，用户审阅 / 编辑 / 点「✅ 确认草稿 · 写入最终报告」才被 reporter 写进「联系话术（人工已确认）」节 + `result.json.outreach[id].approved=true`——**未确认绝不入报告，UI 底部明示不真实发邮件**
+- **草稿用自然链接而非 `[S#]`**：邮件要复制出去发给候选人，`S24` 对外人无意义；prompt 强制 LLM 用 `[作品名](URL)` Markdown 链接做到「所见即所发」（报告内部 `[S#]` 仍保留为可溯源 cite-chip，两套语义）
 
 ---
 
