@@ -10,97 +10,74 @@
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<div class="leaves" aria-hidden="true"></div>
+<!-- ambience: dappled-light's signature 4-layer background.
+     leaf-stage = sky/moss gradient + warm sun + 10-ellipse leaf shadows;
+     leaf-cursor = the warm clearing that follows your cursor (light makes way). -->
+<div class="leaf-stage" aria-hidden="true"></div>
+<div class="leaf-cursor" aria-hidden="true"></div>
 
-<main class="wrap">
-  <header class="masthead">
-    <div>
-      <h1>Research Mapping Agent</h1>
-      <p class="sub">从一句模糊的招聘 / 调研需求 &rarr; 证据可溯源的候选人报告</p>
+<div class="app" id="app">
+  <!-- slim masthead -->
+  <header class="bar">
+    <div class="brand">
+      <span class="leaf">🍃</span>
+      <span class="title">Research Mapping Agent</span>
+      <span class="annot">a self-built agent loop — not a fixed pipeline</span>
     </div>
-    <span class="annot">a self-built agent loop &mdash; not a fixed pipeline</span>
-  </header>
-
-  <!-- 1. INPUT ------------------------------------------------------------ -->
-  <section class="card pane-input">
-    <label for="q" class="eyebrow">调研需求</label>
-    <textarea id="q" rows="3" placeholder="例如：我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub 或公开项目">我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub、博客或公开项目</textarea>
-    <div class="row">
-      <button id="run" class="btn">开始调研</button>
+    <div class="bar-right">
       <span id="mockBadge" class="tag hidden"></span>
-      <span id="status" class="status-line"></span>
-      <span class="spacer"></span>
-      <select id="history" class="select" title="查看历史运行（可观测 / 复盘）">
+      <button id="newBtn" class="ghost hidden" title="清空对话，开始一个新的调研需求">＋ 新调研</button>
+      <button id="traceBtn" class="ghost hidden" title="完整执行轨迹（可观测 / 可复写 / 可调试）">执行轨迹</button>
+      <select id="history" class="select" title="历史运行（可观测 / 复盘 / 回放）">
         <option value="">历史运行…</option>
       </select>
+      <button id="themeToggle" class="theme-toggle" title="切换日夜（noon ⇄ dusk）" aria-label="切换主题">
+        <span class="dot"></span><span class="theme-label">NOON</span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <!-- 2. PROGRESS OVERVIEW (coarse, native dappled stepper) --------------- -->
-  <section class="card pane-progress">
-    <div class="pane-head">
-      <span class="eyebrow">执行进度</span>
-      <span class="metrics">
-        轮次 <b id="mRounds">0</b> · tokens <b id="mTokens">0</b>
-        <span id="mCached" class="cached"></span> · LLM 调用 <b id="mCalls">0</b>
-      </span>
-    </div>
-    <ol class="stepper" id="stepper"></ol>
-    <p id="finalText" class="final-text hidden"></p>
-  </section>
+  <!-- mode banner: filled by app.js after GET /api/status. Shows on first
+       paint so the user immediately knows whether the agent will run real
+       LLMs or fall back to deterministic mock fixtures. -->
+  <div id="modeBanner" class="mode-banner hidden"></div>
 
-  <!-- 3. RAW TRACE (dense; no leaf anim / no blur; collapsible) ----------- -->
-  <section class="card pane-trace">
-    <button class="pane-head as-toggle" id="traceToggle" aria-expanded="false">
-      <span class="eyebrow">原始 Trace</span>
-      <span class="hint">可观测 · 可复写 · 可调试 — 点击展开 <span id="traceCount" class="pill">0</span></span>
-    </button>
-    <div class="trace-body collapsed" id="traceBody">
-      <div class="trace-grid-head">
-        <span>时间</span><span>节点</span><span>事件</span><span>详情</span>
+  <!-- body: conversation thread (+ right artifact panel when open) -->
+  <div class="body" id="body">
+    <main class="thread-col" id="threadCol">
+      <!-- empty state: the single chat box, centered (Claude-app style) -->
+      <section class="hero" id="hero">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          <span>self-built · agent loop · dappled light</span>
+        </div>
+        <h1>把一句<em>模糊</em>的调研需求<br>变成证据可<em>溯源</em>的候选人报告</h1>
+        <p class="hero-sub">检索 → 候选筛选 → 证据归因 → 跨模型复核 → 报告，全程可观测</p>
+        <div class="composer hero-composer">
+          <textarea id="q" rows="3" placeholder="例如：我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub、博客或公开项目"></textarea>
+          <button id="send" class="btn">开始调研 ↵</button>
+        </div>
+        <div class="hero-hint">Tab 填充示例 · Enter 发送 · Shift+Enter 换行 · 报告生成后可在同一对话里继续追问</div>
+      </section>
+
+      <!-- conversation transcript -->
+      <div class="thread" id="thread"></div>
+
+      <!-- docked composer (one box: first ask AND follow-up) -->
+      <div class="composer docked hidden" id="dockComposer">
+        <textarea id="q2" rows="1" placeholder="继续追问报告，或提出新的调研需求…"></textarea>
+        <button id="send2" class="btn">发送 ↵</button>
       </div>
-      <div id="traceRows" class="trace-rows"></div>
-    </div>
-  </section>
+    </main>
 
-  <!-- 4. REPORT VIEWER (dappled aesthetic main use) ---------------------- -->
-  <section class="card pane-report hidden" id="reportPane">
-    <div class="pane-head">
-      <span class="eyebrow">推荐报告</span>
-      <span class="hint">
-        <button class="link" id="toggleJson">查看结构化 JSON</button> ·
-        <a class="link" id="dlMd" download>下载 .md</a> ·
-        <a class="link" id="dlJson" download>下载 .json</a>
-      </span>
-    </div>
-    <article id="report" class="report"></article>
-    <pre id="jsonView" class="hidden"></pre>
-  </section>
-
-  <!-- 5. FOLLOW-UP CHAT (session context · progressive disclosure) -------- -->
-  <section class="card pane-chat hidden" id="chatPane">
-    <div class="pane-head">
-      <span class="eyebrow">追问报告</span>
-      <span class="hint">基于本次<b>完整运行上下文</b>与报告，对话式渐进披露</span>
-    </div>
-    <div id="chatThread" class="chat-thread"></div>
-    <div class="row">
-      <input id="chatInput" class="chat-input"
-             placeholder="例如：排名第一为什么比第二高？/ 只看 RAG 方向再补 2 位 / 第2位的风险点展开讲讲" />
-      <button id="chatSend" class="btn">追问</button>
-    </div>
-  </section>
-
-</main>
-
-<!-- reusable modal: JSON viewer + trace-call inspect/replay ------------- -->
-<div id="modal" class="modal hidden">
-  <div class="modal-box">
-    <div class="modal-head">
-      <span id="modalTitle"></span>
-      <button id="modalClose" class="modal-x" aria-label="关闭">×</button>
-    </div>
-    <div id="modalBody" class="modal-body"></div>
+    <!-- right artifact / detail panel -->
+    <aside class="artifact hidden" id="artifact">
+      <div class="art-head">
+        <div class="art-tabs" id="artTabs"></div>
+        <button id="artClose" class="art-x" aria-label="关闭">×</button>
+      </div>
+      <div class="art-body" id="artBody"></div>
+    </aside>
   </div>
 </div>
 
