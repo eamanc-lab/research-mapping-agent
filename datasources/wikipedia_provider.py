@@ -7,8 +7,8 @@ import re
 
 import httpx
 
-from core.schema import SourceDoc
-from datasources.base import SearchProvider
+from core.schema import SOURCE_SIGNAL, SourceDoc
+from datasources.base import ProviderError, SearchProvider
 
 _TAG = re.compile(r"<[^>]+>")
 _UA = "research-mapping-agent/0.1 (interview challenge; contact: local)"
@@ -27,8 +27,10 @@ class WikipediaProvider(SearchProvider):
             r = httpx.get(url, params=params, headers={"User-Agent": _UA}, timeout=15.0)
             r.raise_for_status()
             data = r.json()
-        except Exception:
-            return []
+        except Exception as e:
+            raise ProviderError(
+                f"wikipedia({lang}) failed: {type(e).__name__}: {e}"
+            ) from e
         out: list[SourceDoc] = []
         for item in data.get("query", {}).get("search", []):
             title = item.get("title", "")
@@ -39,6 +41,7 @@ class WikipediaProvider(SearchProvider):
                     id="", url=f"https://{lang}.wikipedia.org/wiki/{page}",
                     title=title, snippet=snippet,
                     source_type="wikipedia", raw_text=snippet,
+                    signal_score=SOURCE_SIGNAL["wikipedia"],
                 )
             )
         return out

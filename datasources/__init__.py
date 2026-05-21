@@ -7,9 +7,13 @@ on purpose (see README task-three Q4). `local_mock` gives a fully offline,
 deterministic corpus so everything runs with zero keys/network."""
 
 from core.config import Config
+from datasources.arxiv_provider import ArxivProvider
 from datasources.base import SearchProvider
 from datasources.ddgs_provider import DdgsProvider
+from datasources.gitee_provider import GiteeProvider
 from datasources.github_provider import GithubProvider
+from datasources.huggingface_provider import HuggingFaceProvider
+from datasources.juejin_provider import JuejinProvider
 from datasources.local_mock import LocalMockProvider
 from datasources.wikipedia_provider import WikipediaProvider
 
@@ -17,6 +21,10 @@ _REGISTRY: dict[str, type[SearchProvider]] = {
     "ddgs": DdgsProvider,
     "wikipedia": WikipediaProvider,
     "github": GithubProvider,
+    "gitee": GiteeProvider,
+    "huggingface": HuggingFaceProvider,
+    "juejin": JuejinProvider,
+    "arxiv": ArxivProvider,
     "mock": LocalMockProvider,
 }
 

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from core.config import ROOT
-from core.schema import SourceDoc
+from core.schema import SOURCE_SIGNAL, SourceDoc
 from datasources.base import SearchProvider
 
 _CORPUS = ROOT / "tests" / "fixtures" / "mock_corpus.json"
@@ -38,6 +38,7 @@ class LocalMockProvider(SearchProvider):
                     snippet=e.get("evidence_quote", "")[:500],
                     source_type="mock",
                     raw_text=json.dumps(e, ensure_ascii=False),
+                    signal_score=SOURCE_SIGNAL["mock"],
                 )
             )
         return out

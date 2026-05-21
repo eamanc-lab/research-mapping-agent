@@ -17,6 +17,17 @@ from core.config import ROOT, Config
 from core.schema import SourceDoc
 
 
+class ProviderError(Exception):
+    """Transient retrieval failure (network / 5xx / parse / rate-limit).
+
+    Providers raise this so the searcher can tell a legitimate "0 hits"
+    apart from "I couldn't talk to the API". The distinction matters because
+    SearchCache must NOT cache a transient failure: caching [] for 24h after
+    a single 503 would poison the next 24h of identical queries. Raising lets
+    the searcher record the error in the trace event and skip the cache.put
+    branch entirely."""
+
+
 class SearchProvider(ABC):
     name: str = "base"
 
@@ -26,7 +37,12 @@ class SearchProvider(ABC):
     @abstractmethod
     def search(self, query: str, top_k: int) -> list[SourceDoc]:
         """Return SourceDocs (id left empty; RunContext assigns stable ids).
-        Must NOT raise — return [] on failure so the searcher can fall back."""
+
+        Raise `ProviderError` on a transient failure (timeout / 5xx / parse
+        error) so the searcher does not cache the empty result. Return [] only
+        for a legitimate zero-hit query — that IS cached so we don't re-ask
+        within the TTL. Returning [] on failure (the old contract) silently
+        poisoned the cache for 24h after every flaky 503; do not regress."""
 
 
 class SearchCache:
