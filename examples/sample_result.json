@@ -441,7 +441,8 @@
     "同名混淆",
     "单一来源不足以佐证",
     "活跃度可能已过时",
-    "当前为 mock 模式：示例数据，非真实联网检索。配置 DASHSCOPE_API_KEY 后为真实结果。"
+    "当前为 mock 模式：示例数据，非真实联网检索。配置 DASHSCOPE_API_KEY 后为真实结果。",
+    "成本观测：LLM 调用 11 次，累计约 270 tokens（缓存命中 0），单轮预算上限 200,000"
   ],
   "sources": [
     {
@@ -451,7 +452,7 @@
       "snippet": "linqing-rag/ragline: a modular RAG framework with built-in faithfulness eval, 2.1k stars, 480 commits in the last year, tests and docs present.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:linqing-rag\", \"name\": \"林清 (Lin Qing)\", \"handle\": \"gh:linqing-rag\", \"url\": \"https://github.com/linqing-rag/ragline\", \"tech_directions\": [\"RAG\", \"AI Agent\"], \"keywords\": [\"rag\", \"retrieval\", \"reranker\", \"evaluation\"], \"works\": [{\"name\": \"ragline\", \"url\": \"https://github.com/linqing-rag/ragline\", \"description\": \"模块化 RAG 框架，内置评测与 reranker\"}, {\"name\": \"rag-evals\", \"url\": \"https://github.com/linqing-rag/rag-evals\", \"description\": \"RAG 召回/忠实度评测集\"}], \"links\": [\"https://github.com/linqing-rag\", \"https://linqing.dev/blog\"], \"evidence_quote\": \"linqing-rag/ragline: a modular RAG framework with built-in faithfulness eval, 2.1k stars, 480 commits in the last year, tests and docs present.\", \"risks\": [\"框架更新快，API 仍在演进\"], \"signals\": {\"stars\": 2100, \"followers\": 560, \"commits_last_year\": 480, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     },
     {
       "id": "S2",
@@ -460,7 +461,7 @@
       "snippet": "zhao-agent/flowmind: a state-machine multi-agent orchestration library, 1.6k stars, active issues with timely maintainer replies.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:zhao-agent\", \"name\": \"赵宇 (Zhao Yu)\", \"handle\": \"gh:zhao-agent\", \"url\": \"https://github.com/zhao-agent/flowmind\", \"tech_directions\": [\"AI Agent\", \"LangGraph\"], \"keywords\": [\"agent\", \"langgraph\", \"state machine\", \"orchestration\"], \"works\": [{\"name\": \"flowmind\", \"url\": \"https://github.com/zhao-agent/flowmind\", \"description\": \"基于状态机的多智能体编排库，LangGraph 风格\"}, {\"name\": \"flowmind-examples\", \"url\": \"https://github.com/zhao-agent/flowmind-examples\", \"description\": \"可运行的 agent 编排示例集\"}], \"links\": [\"https://github.com/zhao-agent\", \"https://zhaoyu.tech\"], \"evidence_quote\": \"zhao-agent/flowmind: a state-machine multi-agent orchestration library, 1.6k stars, active issues with timely maintainer replies.\", \"risks\": [\"单一维护者，巴士因子较低\"], \"signals\": {\"stars\": 1600, \"followers\": 410, \"commits_last_year\": 360, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     },
     {
       "id": "S3",
@@ -469,7 +470,7 @@
       "snippet": "muyan-cc/claude-code-kit: a curated Claude Code skills & hooks toolkit, 980 stars, thorough README, weekly releases.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:muyan-cc\", \"name\": \"沐岩 (Mu Yan)\", \"handle\": \"gh:muyan-cc\", \"url\": \"https://github.com/muyan-cc/claude-code-kit\", \"tech_directions\": [\"Claude Code\", \"AI Agent\"], \"keywords\": [\"claude code\", \"skills\", \"tooling\", \"cli\"], \"works\": [{\"name\": \"claude-code-kit\", \"url\": \"https://github.com/muyan-cc/claude-code-kit\", \"description\": \"Claude Code skill/hook 工具集与最佳实践\"}], \"links\": [\"https://github.com/muyan-cc\", \"https://muyan.io\"], \"evidence_quote\": \"muyan-cc/claude-code-kit: a curated Claude Code skills & hooks toolkit, 980 stars, thorough README, weekly releases.\", \"risks\": [\"领域较新，长期价值待观察\"], \"signals\": {\"stars\": 980, \"followers\": 230, \"commits_last_year\": 300, \"has_tests\": false, \"has_docs\": true, \"issue_response\": \"good\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     },
     {
       "id": "S4",
@@ -478,7 +479,7 @@
       "snippet": "chen-llmops/agent-eval: an agent regression-evaluation framework with rubric support, 720 stars, CI and tests configured.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:chen-llmops\", \"name\": \"陈墨 (Chen Mo)\", \"handle\": \"gh:chen-llmops\", \"url\": \"https://github.com/chen-llmops/agent-eval\", \"tech_directions\": [\"AI Agent\", \"Evaluation\", \"RAG\"], \"keywords\": [\"agent\", \"evaluation\", \"rubric\", \"regression\"], \"works\": [{\"name\": \"agent-eval\", \"url\": \"https://github.com/chen-llmops/agent-eval\", \"description\": \"Agent 任务回归评测框架，支持 rubric 与对比实验\"}], \"links\": [\"https://github.com/chen-llmops\"], \"evidence_quote\": \"chen-llmops/agent-eval: an agent regression-evaluation framework with rubric support, 720 stars, CI and tests configured.\", \"risks\": [\"文档偏薄，上手成本中等\"], \"signals\": {\"stars\": 720, \"followers\": 150, \"commits_last_year\": 240, \"has_tests\": true, \"has_docs\": false, \"issue_response\": \"slow\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     },
     {
       "id": "S5",
@@ -487,7 +488,7 @@
       "snippet": "sunqi-tools/toolforge: auto-generates function-calling schemas from Pydantic models, 1.1k stars, strong test suite.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:sunqi-tools\", \"name\": \"孙绮 (Sun Qi)\", \"handle\": \"gh:sunqi-tools\", \"url\": \"https://github.com/sunqi-tools/toolforge\", \"tech_directions\": [\"AI Agent\", \"Tool Use\"], \"keywords\": [\"function calling\", \"tool use\", \"schema\", \"pydantic\"], \"works\": [{\"name\": \"toolforge\", \"url\": \"https://github.com/sunqi-tools/toolforge\", \"description\": \"从 Pydantic 模型自动生成 function-calling schema 的库\"}], \"links\": [\"https://github.com/sunqi-tools\", \"https://sunqi.dev\"], \"evidence_quote\": \"sunqi-tools/toolforge: auto-generates function-calling schemas from Pydantic models, 1.1k stars, strong test suite.\", \"risks\": [\"与具体框架耦合度需评估\"], \"signals\": {\"stars\": 1100, \"followers\": 280, \"commits_last_year\": 330, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     },
     {
       "id": "S6",
@@ -496,7 +497,7 @@
       "snippet": "wei-prompt/prompt-lab: prompt experimentation with structured-output guardrails, 860 stars, active blog with engineering write-ups.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:wei-prompt\", \"name\": \"韦然 (Wei Ran)\", \"handle\": \"gh:wei-prompt\", \"url\": \"https://github.com/wei-prompt/prompt-lab\", \"tech_directions\": [\"Prompt Engineering\", \"AI Agent\"], \"keywords\": [\"prompt\", \"evaluation\", \"guardrails\"], \"works\": [{\"name\": \"prompt-lab\", \"url\": \"https://github.com/wei-prompt/prompt-lab\", \"description\": \"提示词实验与守护栏（结构化校验）工具\"}], \"links\": [\"https://github.com/wei-prompt\", \"https://weiran.blog\"], \"evidence_quote\": \"wei-prompt/prompt-lab: prompt experimentation with structured-output guardrails, 860 stars, active blog with engineering write-ups.\", \"risks\": [\"项目以个人实验为主，团队协作记录少\"], \"signals\": {\"stars\": 860, \"followers\": 190, \"commits_last_year\": 260, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"good\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     },
     {
       "id": "S7",
@@ -505,7 +506,7 @@
       "snippet": "luo-vecdb/hybrid-retrieval: BM25+dense hybrid retrieval with two-stage ranking, 1.4k stars, benchmark scripts included.",
       "source_type": "mock",
       "raw_text": "{\"id\": \"gh:luo-vecdb\", \"name\": \"罗一帆 (Luo Yifan)\", \"handle\": \"gh:luo-vecdb\", \"url\": \"https://github.com/luo-vecdb/hybrid-retrieval\", \"tech_directions\": [\"RAG\", \"Retrieval\"], \"keywords\": [\"hybrid retrieval\", \"bm25\", \"dense\", \"vector\"], \"works\": [{\"name\": \"hybrid-retrieval\", \"url\": \"https://github.com/luo-vecdb/hybrid-retrieval\", \"description\": \"BM25 + dense 混合检索与两段式排序\"}], \"links\": [\"https://github.com/luo-vecdb\"], \"evidence_quote\": \"luo-vecdb/hybrid-retrieval: BM25+dense hybrid retrieval with two-stage ranking, 1.4k stars, benchmark scripts included.\", \"risks\": [\"主要为研究原型，生产化程度一般\"], \"signals\": {\"stars\": 1400, \"followers\": 320, \"commits_last_year\": 210, \"has_tests\": true, \"has_docs\": true, \"issue_response\": \"slow\"}}",
-      "fetched_at": ""
+      "fetched_at": "2026-05-19T17:29:42+00:00"
     }
   ]
 }

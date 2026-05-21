@@ -1,0 +1,1045 @@
+{
+  "query": "我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub、博客或公开项目",
+  "summary": "针对「我们想找 5 位在 AI Agent / RAG / LangGraph 方向有实战经验的中文开发者，最好有 GitHub、博客或公开项目」共检索 80 个来源，去重并以 evidence-bound 方式抽取，经确定性引用校验与跨模型 Reviewer 复核，最终推荐 3 位候选人：何星宇、itheima-teach、xyy0505。未通过复核者已剔除或降级，所有结论均带可溯源引用。",
+  "ranked_candidates": [
+    {
+      "candidate": {
+        "id": "gh:hexy-sindy",
+        "name": "何星宇",
+        "handle": "hexy-sindy",
+        "tech_directions": [
+          "RAG",
+          "AI Agent"
+        ],
+        "keywords": [
+          "大模型应用开发",
+          "智能体",
+          "RAG"
+        ],
+        "representative_works": [],
+        "public_links": [
+          "https://gitee.com/hexy-sindy"
+        ],
+        "evidence": [
+          {
+            "source_id": "S25",
+            "quote": "bio=大模型应用开发，智能体，RAG。",
+            "url": "https://gitee.com/hexy-sindy"
+          }
+        ],
+        "risks": [
+          "仅单一来源佐证（高置信声明建议多源核实）"
+        ],
+        "confidence": "high",
+        "confidence_reason": "bio explicitly names '智能体' and 'RAG' as core focus areas"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 85.0,
+          "reason": "States focus on RAG and AI Agent, matching two of three target directions.",
+          "evidence_ids": [
+            "S25"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 50.0,
+          "reason": "Bio mentions RAG and agents but no technical depth or artifacts shown.",
+          "evidence_ids": [
+            "S25"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 21.0,
+          "reason": "No evidence of testing, error handling, or robustness practices. ⚠无可溯源证据（evidence_ids 校验后降权）",
+          "evidence_ids": []
+        },
+        {
+          "dimension": "work_habits",
+          "score": 30.0,
+          "reason": "Only 1 public repo, no docs/commit history visible; low activity signal.",
+          "evidence_ids": [
+            "S25"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 25.0,
+          "reason": "Zero followers and no external validation like stars or citations.",
+          "evidence_ids": [
+            "S25"
+          ]
+        }
+      ],
+      "weighted_total": 46.4,
+      "rank": 1,
+      "recommendation_reason": "Direction-aligned but sparse evidence across all technical dimensions."
+    },
+    {
+      "candidate": {
+        "id": "gh:itheima-teach",
+        "name": "itheima-teach",
+        "handle": "itheima-teach",
+        "tech_directions": [
+          "RAG",
+          "Multi-Agent",
+          "MCP"
+        ],
+        "keywords": [
+          "RAG",
+          "Multi-Agent",
+          "MCP 协议",
+          "AI 应用落地"
+        ],
+        "representative_works": [],
+        "public_links": [],
+        "evidence": [
+          {
+            "source_id": "S6",
+            "quote": "bio=16载架构经验，Java/Python 双修，专注 RAG、Multi-Agent 及 MCP 协议的 AI 应用落地专家。",
+            "url": "https://gitee.com/itheima-teach"
+          }
+        ],
+        "risks": [
+          "仅单一来源佐证（高置信声明建议多源核实）"
+        ],
+        "confidence": "high",
+        "confidence_reason": "Bio explicitly names RAG, Multi-Agent, and MCP protocol in context of AI application delivery; source is self-identified expert profile."
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 95.0,
+          "reason": "Explicitly names RAG, Multi-Agent, and MCP as core focus areas.",
+          "evidence_ids": [
+            "S6"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 36.0,
+          "reason": "Claims expertise but no representative works or technical evidence provided. ⚠无可溯源证据（evidence_ids 校验后降权）",
+          "evidence_ids": []
+        },
+        {
+          "dimension": "risk_management",
+          "score": 24.0,
+          "reason": "No evidence of testing, error handling, or edge-case awareness shown. ⚠无可溯源证据（evidence_ids 校验后降权）",
+          "evidence_ids": []
+        },
+        {
+          "dimension": "work_habits",
+          "score": 35.0,
+          "reason": "Zero public repos and no commit/docs evidence; profile newly created.",
+          "evidence_ids": [
+            "S6"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 20.0,
+          "reason": "No stars, forks, followers, or public artifacts to demonstrate reach.",
+          "evidence_ids": [
+            "S6"
+          ]
+        }
+      ],
+      "weighted_total": 45.6,
+      "rank": 2,
+      "recommendation_reason": "Strong direction alignment but lacks engineering proof, risk practices, and influence signals."
+    },
+    {
+      "candidate": {
+        "id": "gh:tianlanse12",
+        "name": "xyy0505",
+        "handle": "tianlanse12",
+        "tech_directions": [
+          "RAG"
+        ],
+        "keywords": [
+          "AI RAG 实战",
+          "Java 全栈开发",
+          "微服务",
+          "DevOps"
+        ],
+        "representative_works": [],
+        "public_links": [
+          "https://gitee.com/tianlanse12"
+        ],
+        "evidence": [
+          {
+            "source_id": "S29",
+            "quote": "bio=14 年 Java 全栈开发，深耕微服务、DevOps、AI RAG 实战",
+            "url": "https://gitee.com/tianlanse12"
+          }
+        ],
+        "risks": [
+          "仅单一来源佐证（高置信声明建议多源核实）"
+        ],
+        "confidence": "high",
+        "confidence_reason": "bio explicitly states 'AI RAG 实战' as a deepened area"
+      },
+      "dimension_scores": [
+        {
+          "dimension": "direction_match",
+          "score": 75.0,
+          "reason": "Explicitly cites AI RAG but omits Multi-Agent and MCP from bio.",
+          "evidence_ids": [
+            "S29"
+          ]
+        },
+        {
+          "dimension": "engineering_depth",
+          "score": 55.0,
+          "reason": "Mentions 'AI RAG实战' but no works, code, or architecture details provided.",
+          "evidence_ids": [
+            "S29"
+          ]
+        },
+        {
+          "dimension": "risk_management",
+          "score": 24.0,
+          "reason": "No evidence of testing, fallbacks, or error resilience in provided data. ⚠无可溯源证据（evidence_ids 校验后降权）",
+          "evidence_ids": []
+        },
+        {
+          "dimension": "work_habits",
+          "score": 30.0,
+          "reason": "Zero public repos and minimal profile activity; no docs or commits shown.",
+          "evidence_ids": [
+            "S29"
+          ]
+        },
+        {
+          "dimension": "influence_evidence",
+          "score": 15.0,
+          "reason": "Only 1 follower, no stars/forks — negligible public influence evidence.",
+          "evidence_ids": [
+            "S29"
+          ]
+        }
+      ],
+      "weighted_total": 43.6,
+      "rank": 3,
+      "recommendation_reason": "RAG-focused with experience claim but no verifiable output or community impact."
+    }
+  ],
+  "methodology": "plan_research → search_web → extract_candidates（evidence-bound + 确定性引用校验）→ score_and_rank（LLM 出维度子分 + 代码加权聚合）→ review_candidates（确定性引用校验 + 跨模型 Reviewer）→ write_report",
+  "risks": [
+    "GitHub 账号无实质代码（仅模板/搬运）",
+    "同名不同人（如重名开发者）",
+    "项目为个人学习非生产级",
+    "信息源单一（仅依赖 LinkedIn 或单一平台）",
+    "博客/项目更新超过1年未维护",
+    "本次运行有节点回退到 mock 模型（extractor、orchestrator）——主/审模型当时不可用，相应结论可信度下降，建议复跑确认",
+    "成本观测：LLM 调用 17 次，累计约 48,738 tokens；前缀缓存命中 0/45,746 = 0%；单轮预算上限 200,000",
+    "缓存命中分节点：\n  · extractor: 6 次 / 命中率 0%\n  · orchestrator: 8 次 / 命中率 0%\n  · planner: 1 次 / 命中率 0%\n  · ranker: 1 次 / 命中率 0%\n  · reviewer: 1 次 / 命中率 0%"
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://gitee.com/Amon-Lsis",
+      "title": "gitee user Amon-Lsis",
+      "snippet": "gitee profile: name=Amon Lsis | bio=英国利物浦大学心理学理学硕士，专注于 AI 应用开发与算法，机器学习、深度学习、NLP、LLM、LangChain、LangGraph、RAG 与 Agent 等系统开发。 | followers=0 | public_repos=1 | created=2026-05-15T11:13:02+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user Amon-Lsis (type User) https://gitee.com/Amon-Lsis\ngitee profile: name=Amon Lsis | bio=英国利物浦大学心理学理学硕士，专注于 AI 应用开发与算法，机器学习、深度学习、NLP、LLM、LangChain、LangGraph、RAG 与 Agent 等系统开发。 | followers=0 | public_repos=1 | created=2026-05-15T11:13:02+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S2",
+      "url": "https://gitee.com/xing-wendong",
+      "title": "gitee user xing-wendong",
+      "snippet": "gitee profile: name=邢文栋 | bio=AI民工，熟悉NLP、LLM(PT、SFT、RM、RL、dpo、ORPO)、LLM应用落地RAG、Agent、角色LLM | followers=0 | public_repos=10 | created=2020-09-12T13:06:39+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user xing-wendong (type User) https://gitee.com/xing-wendong\ngitee profile: name=邢文栋 | bio=AI民工，熟悉NLP、LLM(PT、SFT、RM、RL、dpo、ORPO)、LLM应用落地RAG、Agent、角色LLM | followers=0 | public_repos=10 | created=2020-09-12T13:06:39+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S3",
+      "url": "https://gitee.com/ai-agent_0",
+      "title": "gitee user ai-agent_0",
+      "snippet": "gitee profile: name=Admin | followers=0 | public_repos=1 | created=2023-12-15T14:38:21+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user ai-agent_0 (type User) https://gitee.com/ai-agent_0\ngitee profile: name=Admin | followers=0 | public_repos=1 | created=2023-12-15T14:38:21+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S4",
+      "url": "https://gitee.com/ai_agent",
+      "title": "gitee user ai_agent",
+      "snippet": "gitee profile: name=谭建平 | followers=0 | public_repos=1 | created=2024-04-12T11:42:44+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user ai_agent (type User) https://gitee.com/ai_agent\ngitee profile: name=谭建平 | followers=0 | public_repos=1 | created=2024-04-12T11:42:44+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S5",
+      "url": "https://gitee.com/my-AI-Agent",
+      "title": "gitee user my-AI-Agent",
+      "snippet": "gitee profile: name=MY-AI | bio=AI改变生活 | followers=0 | public_repos=2 | created=2026-02-27T15:10:09+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user my-AI-Agent (type User) https://gitee.com/my-AI-Agent\ngitee profile: name=MY-AI | bio=AI改变生活 | followers=0 | public_repos=2 | created=2026-02-27T15:10:09+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S6",
+      "url": "https://gitee.com/itheima-teach",
+      "title": "gitee user itheima-teach",
+      "snippet": "gitee profile: name=itheima-teach | bio=16载架构经验，Java/Python 双修，专注 RAG、Multi-Agent 及 MCP 协议的 AI 应用落地专家。 | followers=0 | public_repos=3 | created=2026-05-10T18:32:04+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user itheima-teach (type User) https://gitee.com/itheima-teach\ngitee profile: name=itheima-teach | bio=16载架构经验，Java/Python 双修，专注 RAG、Multi-Agent 及 MCP 协议的 AI 应用落地专家。 | followers=0 | public_repos=3 | created=2026-05-10T18:32:04+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S7",
+      "url": "https://gitee.com/pull_review_bot_44f0951f4bd42832",
+      "title": "gitee user pull_review_bot_44f0951f4bd42832",
+      "snippet": "gitee profile: name=AI开发者 | followers=0 | public_repos=0 | created=2026-02-26T16:36:05+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user pull_review_bot_44f0951f4bd42832 (type User) https://gitee.com/pull_review_bot_44f0951f4bd42832\ngitee profile: name=AI开发者 | followers=0 | public_repos=0 | created=2026-02-26T16:36:05+08:00",
+      "fetched_at": "2026-05-21T16:16:48+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S8",
+      "url": "https://github.com/topics/agentic-rag",
+      "title": "agentic-rag · GitHub Topics · GitHub",
+      "snippet": "agent ai mcp multi-agent harness rag llm agentic-framework agentic-workflow agentic-rag agentic-ai harness-engineering ... A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes.",
+      "source_type": "ddgs",
+      "raw_text": "agent ai mcp multi-agent harness rag llm agentic-framework agentic-workflow agentic-rag agentic-ai harness-engineering ... A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/sky787770/Agents",
+      "title": "GitHub - sky787770/Agents: Innovative AI agent implementations using LangGraph—featuring ReAct, RAG (Corrective, Self, Agentic), chatbots, microagents, and more, with multi-AI agent systems on the horizon! 🤖🚀",
+      "snippet": "Agentic RAG: Created an advanced Agentic RAG system that integrates agentic workflows with RAG, enabling dynamic reasoning over retrieved information and informed decision-making. Simple LangGraph-Based Agents: Designed lightweight agents using LangGraph to perform tasks like task decomposition, state management, and workflow orchestration, serving as a foundation for more complex systems.",
+      "source_type": "ddgs",
+      "raw_text": "Agentic RAG: Created an advanced Agentic RAG system that integrates agentic workflows with RAG, enabling dynamic reasoning over retrieved information and informed decision-making. Simple LangGraph-Based Agents: Designed lightweight agents using LangGraph to perform tasks like task decomposition, state management, and workflow orchestration, serving as a foundation for more complex systems.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S10",
+      "url": "https://github.com/topics/rag-agents",
+      "title": "rag-agents · GitHub Topics · GitHub",
+      "snippet": "A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes. agent gradio agents bm25 ai-agents rag qdrant llm generative-ai langchain retrieval-augmented-generation ollama langgraph rag-pipeline rag-chatbot rag-agents agentic-rag agentic-ai retrieval-augmented-generation-rag",
+      "source_type": "ddgs",
+      "raw_text": "A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes. agent gradio agents bm25 ai-agents rag qdrant llm generative-ai langchain retrieval-augmented-generation ollama langgraph rag-pipeline rag-chatbot rag-agents agentic-rag agentic-ai retrieval-augmented-generation-rag",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S11",
+      "url": "https://github.com/GiovanniPasq/agentic-rag-for-dummies",
+      "title": "GitHub - GiovanniPasq/agentic-rag-for-dummies: A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes.",
+      "snippet": "4 days ago - This repository demonstrates how to build an Agentic RAG (Retrieval-Augmented Generation) system using LangGraph with minimal code.",
+      "source_type": "ddgs",
+      "raw_text": "4 days ago - This repository demonstrates how to build an Agentic RAG (Retrieval-Augmented Generation) system using LangGraph with minimal code.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S12",
+      "url": "https://github.com/langchain-ai/rag-research-agent-template",
+      "title": "GitHub - langchain-ai/rag-research-agent-template · GitHub",
+      "snippet": "March 11, 2026 - This is a starter project to help you get started with developing a RAG research agent using LangGraph in LangGraph Studio.",
+      "source_type": "ddgs",
+      "raw_text": "March 11, 2026 - This is a starter project to help you get started with developing a RAG research agent using LangGraph in LangGraph Studio.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S13",
+      "url": "https://github.com/piyush-poddar/LangGraph-RAG-Agent",
+      "title": "GitHub - piyush-poddar/LangGraph-RAG-Agent: A multi-tool AI assistant using Gemini 1.5, LangGraph, and Streamlit — supports RAG, calculator, and dictionary tools with intelligent routing.",
+      "snippet": "LangGraph-RAG-Agent is a multi-tool, LangGraph-powered intelligent assistant built using Google Gemini 1.5 Flash.",
+      "source_type": "ddgs",
+      "raw_text": "LangGraph-RAG-Agent is a multi-tool, LangGraph-powered intelligent assistant built using Google Gemini 1.5 Flash.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S14",
+      "url": "https://github.com/yasaminfn/LangGraph-RAG-Agent",
+      "title": "GitHub - yasaminfn/LangGraph-RAG-Agent: MultiTool-LangGraph-RAG-Agent is an AI-powered multi-tool assistant built with LangGraph and LangChain, featuring FastAPI backend with JWT authentication, Streamlit UI, PDF Q&A with RAG, OCR for low-text pages, semantic search via pgvector, persistent memory in PostgreSQL, Tavily web search, real-time crypto prices, structured logging, and session · GitHub",
+      "snippet": "MultiTool-LangGraph-RAG-Agent is an AI-powered multi-tool assistant built with LangGraph and LangChain, featuring FastAPI backend with JWT authentication, Streamlit UI, PDF Q&A with RAG, OCR for low-text pages, semantic search via pgvector, ...",
+      "source_type": "ddgs",
+      "raw_text": "MultiTool-LangGraph-RAG-Agent is an AI-powered multi-tool assistant built with LangGraph and LangChain, featuring FastAPI backend with JWT authentication, Streamlit UI, PDF Q&A with RAG, OCR for low-text pages, semantic search via pgvector, ...",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S15",
+      "url": "https://github.com/hosseinabadii/LangGraph-RAG-Agent",
+      "title": "GitHub - hosseinabadii/LangGraph-RAG-Agent: An agentic Retrieval-Augmented Generation (RAG) system built with FastAPI and LangGraph, featuring streaming responses, a PostgreSQL + pgvector vector store, and a modern Streamlit UI. The system supports user authentication, threaded conversations with persistent memory via LangGraph Postgres checkpointers, and tool-augmented reasoning.",
+      "snippet": "An agentic Retrieval-Augmented Generation (RAG) system built with FastAPI and LangGraph, featuring streaming responses, a PostgreSQL + pgvector vector store, and a modern Streamlit UI.",
+      "source_type": "ddgs",
+      "raw_text": "An agentic Retrieval-Augmented Generation (RAG) system built with FastAPI and LangGraph, featuring streaming responses, a PostgreSQL + pgvector vector store, and a modern Streamlit UI.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S16",
+      "url": "https://github.com/LanderIglesias/LanderWorks-Agents",
+      "title": "GitHub - LanderIglesias/LanderWorks-Agents: 6 production AI agents — LangGraph multi-agent systems, RAG pipelines, PDF translation, lead capture SaaS, WhatsApp agent, and document intelligence with Docker + PostgreSQL + pgvector. Built with Python, FastAPI, LangChain, Claude API and OpenAI.",
+      "snippet": "1 week ago - 6 production AI agents — LangGraph multi-agent systems, RAG pipelines, PDF translation, lead capture SaaS, WhatsApp agent, and document intelligence with Docker + PostgreSQL + pgvector. Built with Python, FastAPI, LangChain, Claude API and OpenAI. - LanderIglesias/LanderWorks-Agents",
+      "source_type": "ddgs",
+      "raw_text": "1 week ago - 6 production AI agents — LangGraph multi-agent systems, RAG pipelines, PDF translation, lead capture SaaS, WhatsApp agent, and document intelligence with Docker + PostgreSQL + pgvector. Built with Python, FastAPI, LangChain, Claude API and OpenAI. - LanderIglesias/LanderWorks-Agents",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S17",
+      "url": "https://github.com/hunghung1122/rag_agent",
+      "title": "GitHub - hunghung1122/rag_agent: 🚀 Build a Retrieval-Augmented Generation pipeline with LangGraph, Ollama, and ChromaDB for efficient document retrieval and answer generation.",
+      "snippet": "December 30, 2025 - The rag_agent is a graph-based Retrieval-Augmented Generation (RAG) agent built with LangGraph and Ollama.",
+      "source_type": "ddgs",
+      "raw_text": "December 30, 2025 - The rag_agent is a graph-based Retrieval-Augmented Generation (RAG) agent built with LangGraph and Ollama.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S18",
+      "url": "https://github.com/GoogleCloudPlatform/generative-ai/blob/main/gemini/agent-engine/tutorial_langgraph_rag_agent.ipynb",
+      "title": "generative-ai/gemini/agent-engine/tutorial_langgraph_rag_agent.ipynb at main · GoogleCloudPlatform/generative-ai",
+      "snippet": "\"In this tutorial, you will learn how to build and deploy an agent (model, tools, and agent) using the Vertex AI SDK for Python and Cloud SQL for PostgreSQL LangGraph integration.\\n\",",
+      "source_type": "ddgs",
+      "raw_text": "\"In this tutorial, you will learn how to build and deploy an agent (model, tools, and agent) using the Vertex AI SDK for Python and Cloud SQL for PostgreSQL LangGraph integration.\\n\",",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S19",
+      "url": "https://github.com/chatchat-space/LangGraph-Chatchat",
+      "title": "GitHub - chatchat-space/LangGraph-Chatchat",
+      "snippet": "一款面向开发者的轻量级的囊括了RAG,Agent等场景的LLM应用微服务. ... 背靠 LangChain 生态链, LangGraph 项目活跃, 有向无环图功能强大, 可供开发者根据不同场景定制各种不同的 graph 使用;",
+      "source_type": "ddgs",
+      "raw_text": "一款面向开发者的轻量级的囊括了RAG,Agent等场景的LLM应用微服务. ... 背靠 LangChain 生态链, LangGraph 项目活跃, 有向无环图功能强大, 可供开发者根据不同场景定制各种不同的 graph 使用;",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S20",
+      "url": "https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_agentic_rag.ipynb",
+      "title": "langgraph/examples/rag/langgraph_agentic_rag.ipynb at main · langchain-ai/langgraph",
+      "snippet": "\"# Agentic RAG\\n\", \"\\n\", \"[Retrieval Agents](https://python.langchain.com/v0.2/docs/tutorials/qa_chat_history/#agents) are useful when we want to make decisions about whether to retrieve from an index.\\n\", \"\\n\", \"To implement a retrieval agent, we simple need to give an LLM access to a retriever tool.\\n\", \"\\n\", \"We can incorporate this into [LangGraph](https://langchain-ai.github.io/langgraph/).\\n\", \"\\n\", \"## Setup\\n\", \"\\n\", \"First, let's download the required packages and set our API keys:\" ] }",
+      "source_type": "ddgs",
+      "raw_text": "\"# Agentic RAG\\n\", \"\\n\", \"[Retrieval Agents](https://python.langchain.com/v0.2/docs/tutorials/qa_chat_history/#agents) are useful when we want to make decisions about whether to retrieve from an index.\\n\", \"\\n\", \"To implement a retrieval agent, we simple need to give an LLM access to a retriever tool.\\n\", \"\\n\", \"We can incorporate this into [LangGraph](https://langchain-ai.github.io/langgraph/).\\n\", \"\\n\", \"## Setup\\n\", \"\\n\", \"First, let's download the required packages and set our API keys:\" ] }, { \"cell_type\": \"code\", \"execution_count\": nul",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S21",
+      "url": "https://github.com/junfanz1/Cognito-LangGraph-RAG-Chatbot",
+      "title": "GitHub - junfanz1/Cognito-LangGraph-RAG-Chatbot: This project implements an advanced Retrieval Augmented Generation (RAG) workflow to enhance question-answering accuracy and reduce LLM hallucinations. It leverages LangGraph to create a stateful, multi-step process that includes document retrieval, relevance grading, and web search fallback. · GitHub",
+      "snippet": "Spearheaded the development of an advanced chatbot utilizing Retrieval-Augmented Generation (RAG) workflows to enhance question-answering accuracy and mitigate LLM hallucinations.",
+      "source_type": "ddgs",
+      "raw_text": "Spearheaded the development of an advanced chatbot utilizing Retrieval-Augmented Generation (RAG) workflows to enhance question-answering accuracy and mitigate LLM hallucinations.",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S22",
+      "url": "https://github.com/von-development/awesome-LangGraph",
+      "title": "GitHub - vonzosten/awesome-LangGraph: An index of the LangChain + LangGraph ecosystem: concepts, projects, tools, templates, and guides for LLM & multi-agent apps. · GitHub",
+      "snippet": "Flexible multi-agent framework for developing and deploying Embodied AI features in robotics with multi-modal interaction support · Retrieval-Augmented Generation, document chatbots, and knowledge base systems ... A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes",
+      "source_type": "ddgs",
+      "raw_text": "Flexible multi-agent framework for developing and deploying Embodied AI features in robotics with multi-modal interaction support · Retrieval-Augmented Generation, document chatbots, and knowledge base systems ... A modular Agentic RAG built with LangGraph — learn Retrieval-Augmented Generation Agents in minutes",
+      "fetched_at": "2026-05-21T16:17:02+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S23",
+      "url": "https://gitee.com/highcharts-js",
+      "title": "gitee user highcharts-js",
+      "snippet": "gitee profile: name=Highcharts | bio=Highcharts可视化图表库中文博客 | followers=0 | public_repos=0 | created=2025-09-30T08:56:11+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user highcharts-js (type User) https://gitee.com/highcharts-js\ngitee profile: name=Highcharts | bio=Highcharts可视化图表库中文博客 | followers=0 | public_repos=0 | created=2025-09-30T08:56:11+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S24",
+      "url": "https://gitee.com/zjj19941",
+      "title": "gitee user zjj19941",
+      "snippet": "gitee profile: name=张俊杰1994 | bio=个人博客csdn :   https://zjj1994.blog.csdn.net\n语雀: https://www.yuque.com/zjj1994\n我的代码有一些包名和类名是中文的,这个你们不要去学,我只是自己自学的时候和查阅代码用中文做包名和方法名方便找而已,你们在工作中千万不要学. | blog=https://www.yuque.com/zjj1994 | followers=6 | public_repos=22 | created=2018-06-10T01:31:26+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user zjj19941 (type User) https://gitee.com/zjj19941\ngitee profile: name=张俊杰1994 | bio=个人博客csdn :   https://zjj1994.blog.csdn.net\n语雀: https://www.yuque.com/zjj1994\n我的代码有一些包名和类名是中文的,这个你们不要去学,我只是自己自学的时候和查阅代码用中文做包名和方法名方便找而已,你们在工作中千万不要学. | blog=https://www.yuque.com/zjj1994 | followers=6 | public_repos=22 | created=2018-06-10T01:31:26+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S25",
+      "url": "https://gitee.com/hexy-sindy",
+      "title": "gitee user hexy-sindy",
+      "snippet": "gitee profile: name=何星宇 | bio=大模型应用开发，智能体，RAG。 | followers=0 | public_repos=1 | created=2024-02-29T14:06:38+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user hexy-sindy (type User) https://gitee.com/hexy-sindy\ngitee profile: name=何星宇 | bio=大模型应用开发，智能体，RAG。 | followers=0 | public_repos=1 | created=2024-02-29T14:06:38+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S26",
+      "url": "https://gitee.com/long-wood-feather",
+      "title": "gitee user long-wood-feather",
+      "snippet": "gitee profile: name=长木羽 | bio=此仓库具体是做儿童普及。该作者具体研究兴趣方向在于人工智能，机器人，游戏等方向，感兴趣具体可访问仓库：https://github.这个只是用来简单做些适合儿童教学的git仓库com/zhangxuwen。\n中文博客网站：https://blog.csdn.net/weixin_52622577?spm=1011.2415.3001.5343。 | followers=0 | public_repos=6 | created=2021-04-14T14:03:47+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user long-wood-feather (type User) https://gitee.com/long-wood-feather\ngitee profile: name=长木羽 | bio=此仓库具体是做儿童普及。该作者具体研究兴趣方向在于人工智能，机器人，游戏等方向，感兴趣具体可访问仓库：https://github.这个只是用来简单做些适合儿童教学的git仓库com/zhangxuwen。\n中文博客网站：https://blog.csdn.net/weixin_52622577?spm=1011.2415.3001.5343。 | followers=0 | public_repos=6 | created=2021-04-14T14:03:47+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S27",
+      "url": "https://gitee.com/infoTelegramChinesecom",
+      "title": "gitee user infoTelegramChinesecom",
+      "snippet": "gitee profile: name=ChineseTelegram | bio=通过Telegram官网下载最新的telegram中文应用，保证您的通信安全。享受电报中文服务，实时联系世界各地的朋友和家人。Keyword: #telegra | blog=https://www.telegramgu.com/ | followers=0 | public_repos=0 | created=2024-08-14T13:19:59+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user infoTelegramChinesecom (type User) https://gitee.com/infoTelegramChinesecom\ngitee profile: name=ChineseTelegram | bio=通过Telegram官网下载最新的telegram中文应用，保证您的通信安全。享受电报中文服务，实时联系世界各地的朋友和家人。Keyword: #telegra | blog=https://www.telegramgu.com/ | followers=0 | public_repos=0 | created=2024-08-14T13:19:59+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S28",
+      "url": "https://gitee.com/infoTelegramgu",
+      "title": "gitee user infoTelegramgu",
+      "snippet": "gitee profile: name=telegramgucom1 | bio=通过Telegram官网下载最新的telegram中文应用，保证您的通信安全。享受电报中文服务，实时联系世界各地的朋友和家人。 website: https://ww | blog=https://www.telegramgu.com/ | followers=0 | public_repos=0 | created=2024-11-18T22:58:55+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user infoTelegramgu (type User) https://gitee.com/infoTelegramgu\ngitee profile: name=telegramgucom1 | bio=通过Telegram官网下载最新的telegram中文应用，保证您的通信安全。享受电报中文服务，实时联系世界各地的朋友和家人。 website: https://ww | blog=https://www.telegramgu.com/ | followers=0 | public_repos=0 | created=2024-11-18T22:58:55+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S29",
+      "url": "https://gitee.com/tianlanse12",
+      "title": "gitee user tianlanse12",
+      "snippet": "gitee profile: name=xyy0505 | bio=14 年 Java 全栈开发，深耕微服务、DevOps、AI RAG 实战 | followers=1 | public_repos=0 | created=2018-05-11T09:18:20+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user tianlanse12 (type User) https://gitee.com/tianlanse12\ngitee profile: name=xyy0505 | bio=14 年 Java 全栈开发，深耕微服务、DevOps、AI RAG 实战 | followers=1 | public_repos=0 | created=2018-05-11T09:18:20+08:00",
+      "fetched_at": "2026-05-21T16:17:18+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S30",
+      "url": "https://github.com/datawhalechina/all-in-rag",
+      "title": "GitHub - datawhalechina/all-in-rag: 🔍大模型应用开发实战一：RAG 技术全栈指南，在线阅读地址：https://datawhalechina.github.io/all-in-rag/",
+      "snippet": "🔍大模型应用开发实战一：RAG 技术全栈指南，在线阅读地址：https://datawhalechina.github.io/all-in-rag/ - datawhalechina/all-in-rag",
+      "source_type": "ddgs",
+      "raw_text": "🔍大模型应用开发实战一：RAG 技术全栈指南，在线阅读地址：https://datawhalechina.github.io/all-in-rag/ - datawhalechina/all-in-rag",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S31",
+      "url": "https://blog.csdn.net/m0_48891301/article/details/142369505",
+      "title": "AI大模型RAG实战教程，从入门到精通，非常详细，看这一篇就够了！！_大模型rag入门到实战基础教程(非常详细),收藏这一篇就够了!-CSDN博客",
+      "snippet": "September 19, 2024 - 原创 ullyAI工程化收录于合集#领域技术13个#LLM应用架构3个动手点关注本文是LLM应用架构系列的第一篇，将介绍LLM应用开发里最常见的一种架构模式RAG（ Retrieval Augmented Generation），它被广泛应用于知识问答，智能助手等常见LLM应用场景中。在后续文章中还将介绍该模式落地实际过程中的一些常见问题及改进思路，欢迎关注“AI工程化”，持续为大家更新。 · 本地实现RAG知识库其实很简单（实践）从零基础入门到实战，收藏这一篇就够了！ · 最新发布 · 2401_85373898的博客 ·",
+      "source_type": "ddgs",
+      "raw_text": "September 19, 2024 - 原创 ullyAI工程化收录于合集#领域技术13个#LLM应用架构3个动手点关注本文是LLM应用架构系列的第一篇，将介绍LLM应用开发里最常见的一种架构模式RAG（ Retrieval Augmented Generation），它被广泛应用于知识问答，智能助手等常见LLM应用场景中。在后续文章中还将介绍该模式落地实际过程中的一些常见问题及改进思路，欢迎关注“AI工程化”，持续为大家更新。 · 本地实现RAG知识库其实很简单（实践）从零基础入门到实战，收藏这一篇就够了！ · 最新发布 · 2401_85373898的博客 ·",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S32",
+      "url": "https://blog.csdn.net/2401_84204207/article/details/147249035",
+      "title": "2025最新保姆级教程：零基础掌握大模型RAG技术，从入门到实战全攻略-CSDN博客",
+      "snippet": "April 15, 2025 - 本文将深入探讨AI大模型中的一种重要技术——RAG（Retrieval-Augmented Generation）模型，并通过实战课程的形式，带领读者了解RAG项目的应用与实践。 首先，我们来了解RAG模型的基本概念。RAG模型是近年来人工智能...",
+      "source_type": "ddgs",
+      "raw_text": "April 15, 2025 - 本文将深入探讨AI大模型中的一种重要技术——RAG（Retrieval-Augmented Generation）模型，并通过实战课程的形式，带领读者了解RAG项目的应用与实践。 首先，我们来了解RAG模型的基本概念。RAG模型是近年来人工智能...",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S33",
+      "url": "https://blog.csdn.net/weixin_43882318/article/details/158810432",
+      "title": "一文彻底搞懂 RAG：原理、流程、实战与生态（2026 最新版）-CSDN博客",
+      "snippet": "March 8, 2026 - 【RAG企业应用：高命中率】28、RAG系统高命中率实战：向量数据库选型与检索优化全指南 · 2025博客之星Top81。专注AI工程化与架构实战。从分布式思维到模型部署，用工程化视角为你厘清AI落地的真实路径。",
+      "source_type": "ddgs",
+      "raw_text": "March 8, 2026 - 【RAG企业应用：高命中率】28、RAG系统高命中率实战：向量数据库选型与检索优化全指南 · 2025博客之星Top81。专注AI工程化与架构实战。从分布式思维到模型部署，用工程化视角为你厘清AI落地的真实路径。",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S34",
+      "url": "https://blog.csdn.net/CV_Autobot/article/details/143474541",
+      "title": "RAG实战全解析：一年探索之路-CSDN博客",
+      "snippet": "November 4, 2024 - 2024技术总结：LLM之RAG技术全栈进化解析、Agent应用案例精选、LLM大模型部署实战指南 · 丨汀、的博客 · 01-24 2701 · 2024技术总结：LLM之RAG技术全栈进化解析、Agent应用案例精选、LLM大模型部署实战指南 ·",
+      "source_type": "ddgs",
+      "raw_text": "November 4, 2024 - 2024技术总结：LLM之RAG技术全栈进化解析、Agent应用案例精选、LLM大模型部署实战指南 · 丨汀、的博客 · 01-24 2701 · 2024技术总结：LLM之RAG技术全栈进化解析、Agent应用案例精选、LLM大模型部署实战指南 ·",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S35",
+      "url": "https://blog.csdn.net/CSDN_430422/article/details/151229862",
+      "title": "吃透 RAG 技术：从原理拆解到落地实践，手把手教你搭建专属知识库-CSDN博客",
+      "snippet": "September 7, 2025 - 作为分析式 AI 的核心应用，RAG（检索增强生成）凭借 “检索外部知识 + 增强模型生成” 的独特模式，精准弥补了大模型 “知识迭代滞后、易产生幻觉输出、隐私安全难保障” 的三大短板。 今天，我们将从 RAG 的基础原理讲起，深入拆解核心技术选型要点，再通过两个贴合实际需求的实战案例，带你一步步掌握 RAG 技术的落地逻辑，让你既能理解技术本质，又能具备实操能力。",
+      "source_type": "ddgs",
+      "raw_text": "September 7, 2025 - 作为分析式 AI 的核心应用，RAG（检索增强生成）凭借 “检索外部知识 + 增强模型生成” 的独特模式，精准弥补了大模型 “知识迭代滞后、易产生幻觉输出、隐私安全难保障” 的三大短板。 今天，我们将从 RAG 的基础原理讲起，深入拆解核心技术选型要点，再通过两个贴合实际需求的实战案例，带你一步步掌握 RAG 技术的落地逻辑，让你既能理解技术本质，又能具备实操能力。",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S36",
+      "url": "https://blog.csdn.net/m0_59235245/article/details/154526790",
+      "title": "收藏！RAG系统从零实现宝典：所有代码和思路，这篇全给你讲透！-CSDN博客",
+      "snippet": "November 7, 2025 - 专注AI工程化与架构实战。从分布式思维到模型部署，用工程化视角为你厘清AI落地的真实路径。 ... 检索精度的优化与RAG效果评估：持续改进流程 1. 监控：实时记录检索与生成指标。 2. 反馈循环：收集用户对错误答案的反馈，加入训练数据。 3.",
+      "source_type": "ddgs",
+      "raw_text": "November 7, 2025 - 专注AI工程化与架构实战。从分布式思维到模型部署，用工程化视角为你厘清AI落地的真实路径。 ... 检索精度的优化与RAG效果评估：持续改进流程 1. 监控：实时记录检索与生成指标。 2. 反馈循环：收集用户对错误答案的反馈，加入训练数据。 3.",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S37",
+      "url": "https://blog.csdn.net/bagell/article/details/142848308",
+      "title": "大模型RAG入门到实战基础教程（非常详细），大模型RAG入门到精通，收藏这一篇就够了！_rag sft实践-CSDN博客",
+      "snippet": "【AI大模型应用开发】【RAG评估】2. 实战：LangChain x RAGAs x LangSmith联合评估RAG应用，兼看如何借助LangSmith有效学习LangChain · 同学小张的博客 · 02-26 2731 ·",
+      "source_type": "ddgs",
+      "raw_text": "【AI大模型应用开发】【RAG评估】2. 实战：LangChain x RAGAs x LangSmith联合评估RAG应用，兼看如何借助LangSmith有效学习LangChain · 同学小张的博客 · 02-26 2731 ·",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S38",
+      "url": "https://blog.csdn.net/2401_84204207/article/details/150554157",
+      "title": "2025年RAG实践手册：构建知识库和问答系统的实战指南｜附132页PDF文件下载_字节跳动rag实践手册pdf-CSDN博客",
+      "snippet": "August 20, 2025 - 2025年RAG实践手册：构建知识库和问答系统的实战指南》系统介绍了基于检索增强生成（RAG）技术构建知识库和问答系统的方法，涵盖原理、技术栈、流程及优化等方面。RAG技术通过结合信息检索与生成式AI，解决传统大语言模型知识截止、幻觉等问题，工作流程分为离线知识库构建与实时查询响应两阶段，还包括多种架构分类，具备回答准确、支持个性化知识库等优势。",
+      "source_type": "ddgs",
+      "raw_text": "August 20, 2025 - 2025年RAG实践手册：构建知识库和问答系统的实战指南》系统介绍了基于检索增强生成（RAG）技术构建知识库和问答系统的方法，涵盖原理、技术栈、流程及优化等方面。RAG技术通过结合信息检索与生成式AI，解决传统大语言模型知识截止、幻觉等问题，工作流程分为离线知识库构建与实时查询响应两阶段，还包括多种架构分类，具备回答准确、支持个性化知识库等优势。",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S39",
+      "url": "https://blog.csdn.net/CSDN_224022/article/details/142452169",
+      "title": "RAG学习路线(非常详细)，从零基础入门到精通，从看这篇开始！_rag教程-CSDN博客",
+      "snippet": "目标：了解大模型的基本概念和背景。内容：人工智能演进与大模型兴起。大模型定义及通用人工智能定义。GPT模型的发展历程。目标：深入学习大模型的关键技术和工作原理。内容：算法的创新、计算能力的提升。数据的可用性与规模性、软件与工具的进步。生成式模型与大语言模型。Transformer架构解析。预训练、SFT、RLHF。目标：掌握大模型开发所需的编程基础和工具。内容：Python编程基础。Python常用库和工具。提示工程基础。目标：通过实战项目深化理论知识和提升应用能力。 · 大语言模型新范式RAG，这种降本增效的方法你了解多少？零基础入门到精通，收藏这一篇就够了 · abao6690的博客 ·",
+      "source_type": "ddgs",
+      "raw_text": "目标：了解大模型的基本概念和背景。内容：人工智能演进与大模型兴起。大模型定义及通用人工智能定义。GPT模型的发展历程。目标：深入学习大模型的关键技术和工作原理。内容：算法的创新、计算能力的提升。数据的可用性与规模性、软件与工具的进步。生成式模型与大语言模型。Transformer架构解析。预训练、SFT、RLHF。目标：掌握大模型开发所需的编程基础和工具。内容：Python编程基础。Python常用库和工具。提示工程基础。目标：通过实战项目深化理论知识和提升应用能力。 · 大语言模型新范式RAG，这种降本增效的方法你了解多少？零基础入门到精通，收藏这一篇就够了 · abao6690的博客 ·",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S40",
+      "url": "https://zhuanlan.zhihu.com/p/677492020",
+      "title": "RAG技术，从入门到精通 - 知乎",
+      "snippet": "图中的绿色元素是接下来讨论的核心RAG技术，蓝色元素代表文本。并非所有高级RAG理念都能轻易在单一图表上可视化，例如，省略了各种扩大上下文的方法——我们将在后面深入探讨这些。 切分和向量化 首先，我们想创建一个向量索引，代表我们文档的内容，然后在运行时搜索这些向量与查询向量之间最小的余弦距离，对应于最接近的语义含义。 切分：Transformer模型有固定的输入序列长度，即使输入上下文窗口很大，一个句子或几个句子的向量也比几",
+      "source_type": "ddgs",
+      "raw_text": "图中的绿色元素是接下来讨论的核心RAG技术，蓝色元素代表文本。并非所有高级RAG理念都能轻易在单一图表上可视化，例如，省略了各种扩大上下文的方法——我们将在后面深入探讨这些。 切分和向量化 首先，我们想创建一个向量索引，代表我们文档的内容，然后在运行时搜索这些向量与查询向量之间最小的余弦距离，对应于最接近的语义含义。 切分：Transformer模型有固定的输入序列长度，即使输入上下文窗口很大，一个句子或几个句子的向量也比几",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S41",
+      "url": "https://blog.csdn.net/acelit/article/details/137440362",
+      "title": "利用ERNIE和LangChain实现RAG技术：构建个人知识库与问答系统-CSDN博客",
+      "snippet": "1.内容概览 本书《大模型应用开发:RAG入门与实战》针对近年来蓬勃发展的检索增强生成技术，旨在帮助读者快速入门并掌握RAG应用开发的核心技能。 内容涵盖了RAG的基础概念、核心技术以及实际应用场景。初学者将通过本书学习RAG与传统信息检索、自然语言生成等技术的联系，并了解 RAG如何有效地结合多模态数据进行知识问答和文本生成等任务。进阶读者则可以通过本书的実践案例和代码示例，深入理解不同RAG架构的设计原理，并学习如何利用开源工具和平台构建自己的RAG应用。 本书结合理论和实践,以浅显易懂的语言并辅以大量的代码示例，旨在帮助读者快速掌握RAG的核心知识和应用技能。",
+      "source_type": "ddgs",
+      "raw_text": "1.内容概览 本书《大模型应用开发:RAG入门与实战》针对近年来蓬勃发展的检索增强生成技术，旨在帮助读者快速入门并掌握RAG应用开发的核心技能。 内容涵盖了RAG的基础概念、核心技术以及实际应用场景。初学者将通过本书学习RAG与传统信息检索、自然语言生成等技术的联系，并了解 RAG如何有效地结合多模态数据进行知识问答和文本生成等任务。进阶读者则可以通过本书的実践案例和代码示例，深入理解不同RAG架构的设计原理，并学习如何利用开源工具和平台构建自己的RAG应用。 本书结合理论和实践,以浅显易懂的语言并辅以大量的代码示例，旨在帮助读者快速掌握RAG的核心知识和应用技能。",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S42",
+      "url": "https://mcp.csdn.net/6835607e606a8318e85a8063.html",
+      "title": "AI大模型RAG实战教程，从入门到精通，非常详细，看这一篇就够了！_人工智能_Python官方资料-MCP技术社区",
+      "snippet": "April 24, 2025 - RAG（Retrieval Augmented Generation, 检索增强生成）是一种技术框架，其核心在于当 LLM 面对解答问题或创作文本任务时，首先会在大规模文档库中搜索并筛选出与任务紧密相关的素材，继而依据这些素材精准指导后续的回答生成或文本构造过程，旨在通过此种方式提升模型输出的准确性和可靠性。RAG 技术架构图介绍：富文本 主要存储于 txt 文件中，因为排版比较整洁，所以获取方式 Python官方资料 MCP技术社区",
+      "source_type": "ddgs",
+      "raw_text": "April 24, 2025 - RAG（Retrieval Augmented Generation, 检索增强生成）是一种技术框架，其核心在于当 LLM 面对解答问题或创作文本任务时，首先会在大规模文档库中搜索并筛选出与任务紧密相关的素材，继而依据这些素材精准指导后续的回答生成或文本构造过程，旨在通过此种方式提升模型输出的准确性和可靠性。RAG 技术架构图介绍：富文本 主要存储于 txt 文件中，因为排版比较整洁，所以获取方式 Python官方资料 MCP技术社区",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S43",
+      "url": "https://blog.csdn.net/Taobaojishu/article/details/143198409",
+      "title": "深入RAG：知识密集型NLP任务的解决方案-CSDN博客",
+      "snippet": "需要有效传递上下文以保持交互的连贯性和相关性，上下文管理技术能够确保 LLM 能够在多轮对话中保持重要信息，这里上下文管理有LLM自身的context window，以及可以通过RAG来实现相关会话检索和召回，还有像lang-chain等开发框架也提供Memory模块来存储交互中的会话内容。 ... 后处理涉及对生成的输出进行精炼以满足质量标准，此步骤包括验证事实准确性、更正错误以及确保响应适合给定上下文；对于一些面向用户的应用场景，也许错误的回答会带来比较大的后果，这个时候需要对LLM给出的结果做后置校验，如果不通过，可以使用兜底答案，或者可以做人工流程转交。",
+      "source_type": "ddgs",
+      "raw_text": "需要有效传递上下文以保持交互的连贯性和相关性，上下文管理技术能够确保 LLM 能够在多轮对话中保持重要信息，这里上下文管理有LLM自身的context window，以及可以通过RAG来实现相关会话检索和召回，还有像lang-chain等开发框架也提供Memory模块来存储交互中的会话内容。 ... 后处理涉及对生成的输出进行精炼以满足质量标准，此步骤包括验证事实准确性、更正错误以及确保响应适合给定上下文；对于一些面向用户的应用场景，也许错误的回答会带来比较大的后果，这个时候需要对LLM给出的结果做后置校验，如果不通过，可以使用兜底答案，或者可以做人工流程转交。",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S44",
+      "url": "https://blog.csdn.net/qq_36633599/article/details/149278973",
+      "title": "RAG实战入门与工具推荐：免费与开源方案全解析_免费rag工具推荐-CSDN博客",
+      "snippet": "July 11, 2025 - RAG 技术实战：LangChain4j 的文档处理与检索增强生成 · 洛阳泰山的博客 · 04-15 2283 · **文章摘要**： 本文深入解析 LangChain4j 中的 RAG（检索增强生成）技术，详细阐述其核心原理与应用场景。RAG 通过检索相关信息并注入提示，显著提升 LLM 的回答准确性，减少幻觉。文章从简单 RAG、基本 RAG 到高级 RAG 的实现路径逐步展开，涵盖文档加载、嵌入存储、内容检索等关键环节，并提供 LangChain4j 的 API 使用指南。通过优化查询转换、多源检索与内容聚合，RAG 技术在问答系统、知识库检索等领域展现出强大的实用性。本文为开发者提供从入门到精通的完整实践路径 ·",
+      "source_type": "ddgs",
+      "raw_text": "July 11, 2025 - RAG 技术实战：LangChain4j 的文档处理与检索增强生成 · 洛阳泰山的博客 · 04-15 2283 · **文章摘要**： 本文深入解析 LangChain4j 中的 RAG（检索增强生成）技术，详细阐述其核心原理与应用场景。RAG 通过检索相关信息并注入提示，显著提升 LLM 的回答准确性，减少幻觉。文章从简单 RAG、基本 RAG 到高级 RAG 的实现路径逐步展开，涵盖文档加载、嵌入存储、内容检索等关键环节，并提供 LangChain4j 的 API 使用指南。通过优化查询转换、多源检索与内容聚合，RAG 技术在问答系统、知识库检索等领域展现出强大的实用性。本文为开发者提供从入门到精通的完整实践路径 ·",
+      "fetched_at": "2026-05-21T16:17:54+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S45",
+      "url": "https://gitee.com/github.com",
+      "title": "gitee user github.com",
+      "snippet": "gitee profile: name=sonf | followers=0 | public_repos=1 | created=2014-12-31T11:34:04+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user github.com (type User) https://gitee.com/github.com\ngitee profile: name=sonf | followers=0 | public_repos=1 | created=2014-12-31T11:34:04+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S46",
+      "url": "https://gitee.com/music_code_m",
+      "title": "gitee user music_code_m",
+      "snippet": "gitee profile: name=https://github.com/gitchennan | followers=0 | public_repos=0 | created=2015-03-30T11:09:37+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user music_code_m (type User) https://gitee.com/music_code_m\ngitee profile: name=https://github.com/gitchennan | followers=0 | public_repos=0 | created=2015-03-30T11:09:37+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S47",
+      "url": "https://gitee.com/github-com",
+      "title": "gitee user github-com",
+      "snippet": "gitee profile: name=冰蓝 | followers=0 | public_repos=0 | created=2018-05-24T18:28:32+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user github-com (type User) https://gitee.com/github-com\ngitee profile: name=冰蓝 | followers=0 | public_repos=0 | created=2018-05-24T18:28:32+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S48",
+      "url": "https://gitee.com/github__com",
+      "title": "gitee user github__com",
+      "snippet": "gitee profile: name=叫我小鱼儿 | followers=0 | public_repos=0 | created=2024-03-28T08:14:10+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user github__com (type User) https://gitee.com/github__com\ngitee profile: name=叫我小鱼儿 | followers=0 | public_repos=0 | created=2024-03-28T08:14:10+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S49",
+      "url": "https://gitee.com/github_com",
+      "title": "gitee user github_com",
+      "snippet": "gitee profile: name=小猪的代码世界 | followers=0 | public_repos=0 | created=2016-03-14T16:36:28+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user github_com (type User) https://gitee.com/github_com\ngitee profile: name=小猪的代码世界 | followers=0 | public_repos=0 | created=2016-03-14T16:36:28+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S50",
+      "url": "https://gitee.com/site.baidu.com",
+      "title": "gitee user site.baidu.com",
+      "snippet": "gitee profile: name=aihuccc | followers=0 | public_repos=0 | created=2015-11-20T09:40:41+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user site.baidu.com (type User) https://gitee.com/site.baidu.com\ngitee profile: name=aihuccc | followers=0 | public_repos=0 | created=2015-11-20T09:40:41+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S51",
+      "url": "https://gitee.com/idiomeo",
+      "title": "gitee user idiomeo",
+      "snippet": "gitee profile: name=愚人猫 | bio=该账号用于存储我Github某些中文仓库的镜像或一些专门针对国内用户的仓库\n我的Github账号：https://github.com/idiomeo | blog=https://idiomeo.top | followers=0 | public_repos=2 | created=2023-03-17T23:12:46+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user idiomeo (type User) https://gitee.com/idiomeo\ngitee profile: name=愚人猫 | bio=该账号用于存储我Github某些中文仓库的镜像或一些专门针对国内用户的仓库\n我的Github账号：https://github.com/idiomeo | blog=https://idiomeo.top | followers=0 | public_repos=2 | created=2023-03-17T23:12:46+08:00",
+      "fetched_at": "2026-05-21T16:18:10+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S52",
+      "url": "https://github.com/jurnea/LangGraph-Chinese",
+      "title": "GitHub - jurnea/LangGraph-Chinese: LangGraph创建agent的中文文档 · GitHub",
+      "snippet": "LangGraph创建agent的中文文档. Contribute to jurnea/LangGraph-Chinese development by creating an account on GitHub.",
+      "source_type": "ddgs",
+      "raw_text": "LangGraph创建agent的中文文档. Contribute to jurnea/LangGraph-Chinese development by creating an account on GitHub.",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S53",
+      "url": "https://zhuanlan.zhihu.com/p/1961408423041138821",
+      "title": "LangGraph实战项目：从零手搓DeepResearch（一）——DeepResearch应用体系详细介绍 - 知乎",
+      "snippet": "从本期分享开始大家来完成第一个实战项目——使用 LangGraph 搭建多智能体系统，实现被誉为 “大模型幻觉克星”的 DeepResearch 应用。本期内容详细介绍DeepResearch的应用体系，为大家之...",
+      "source_type": "ddgs",
+      "raw_text": "从本期分享开始大家来完成第一个实战项目——使用 LangGraph 搭建多智能体系统，实现被誉为 “大模型幻觉克星”的 DeepResearch 应用。本期内容详细介绍DeepResearch的应用体系，为大家之...",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S54",
+      "url": "https://zhuanlan.zhihu.com/p/1951262997294065133",
+      "title": "深入浅出LangGraph AI Agent智能体开发教程（五）—LangGraph 数据分析助手智能体项目实战 - 知乎",
+      "snippet": "September 20, 2025 - 上一篇文章中，我们介绍了 LangGraph 生态中的核心开发工具——LangSmith、LangGraph Studio 和 LangGraph CLI 的基本使用方法。本期我们将通过一个实战项目，带大家使用 LangGraph 搭建一个使用自然语言操作数据库查询和分析的智能数据分析助手，并将其接入 Agent Chat UI 界面。通过这个完整案例，你将进一步掌握 LangGraph 的全流程开发能力，轻松应对日常工作中编写 SQL 语句的难题，提升数据处理效率。",
+      "source_type": "ddgs",
+      "raw_text": "September 20, 2025 - 上一篇文章中，我们介绍了 LangGraph 生态中的核心开发工具——LangSmith、LangGraph Studio 和 LangGraph CLI 的基本使用方法。本期我们将通过一个实战项目，带大家使用 LangGraph 搭建一个使用自然语言操作数据库查询和分析的智能数据分析助手，并将其接入 Agent Chat UI 界面。通过这个完整案例，你将进一步掌握 LangGraph 的全流程开发能力，轻松应对日常工作中编写 SQL 语句的难题，提升数据处理效率。",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S55",
+      "url": "https://zhuanlan.zhihu.com/p/1943369568249700917",
+      "title": "Agent实战教程：LangGraph相关概念介绍以及快速入门 - 知乎",
+      "snippet": "August 25, 2025 - GitHub 官方示例仓库 https://github.com/langchain-ai/langgraph-example Awesome LangGraph 精选项目列表 https://github.com/von-development/awesome-LangGraph Tools_and_Agents：多工具 Agent 实战代码 https://github.com/anmolaman20/Tools_and_Agents",
+      "source_type": "ddgs",
+      "raw_text": "August 25, 2025 - GitHub 官方示例仓库 https://github.com/langchain-ai/langgraph-example Awesome LangGraph 精选项目列表 https://github.com/von-development/awesome-LangGraph Tools_and_Agents：多工具 Agent 实战代码 https://github.com/anmolaman20/Tools_and_Agents",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S56",
+      "url": "https://blog.csdn.net/xnuscd/article/details/143474722",
+      "title": "Langgraph小入门_langgraph中文文档-CSDN博客",
+      "snippet": "November 3, 2024 - LangGraph是LangChain的图结构扩展框架，专为解决复杂工作流而设计。它通过有向无环图（DAG）模型实现条件分支、循环控制和状态管理，克服了传统LangChain线性流程的局限性。核心组件包括State（共享状态）、Node（执行单元）和Edge（路径控制），支持TypedDict明确定义状态结构。实战案例展示了基础链式流程、条件分支和循环工作流三种典型场景，并提供了完整代码示例。",
+      "source_type": "ddgs",
+      "raw_text": "November 3, 2024 - LangGraph是LangChain的图结构扩展框架，专为解决复杂工作流而设计。它通过有向无环图（DAG）模型实现条件分支、循环控制和状态管理，克服了传统LangChain线性流程的局限性。核心组件包括State（共享状态）、Node（执行单元）和Edge（路径控制），支持TypedDict明确定义状态结构。实战案例展示了基础链式流程、条件分支和循环工作流三种典型场景，并提供了完整代码示例。",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S57",
+      "url": "https://www.bilibili.com/video/BV1fBQaYZESC/",
+      "title": "2025年讲的最好的LangGraph大模型入门到精通教程（构建Agent智能体+RAG智能客服）通俗易懂，一周学完让你少走99%的弯路！_哔哩哔哩_bilibili",
+      "snippet": "5 hours ago - 【2026最新版】AI Agent实战教程，100+实战项目从入门到企业级应用！练完直接涨薪50%！附完整代码+文档，建议收藏！ ... 全网最新版LangChain1.0+LangGraph1.0快速入门，AI大模型企业级Agent开发实战！基于智能体的Text2SQL案例实战|RAG-码士集团",
+      "source_type": "ddgs",
+      "raw_text": "5 hours ago - 【2026最新版】AI Agent实战教程，100+实战项目从入门到企业级应用！练完直接涨薪50%！附完整代码+文档，建议收藏！ ... 全网最新版LangChain1.0+LangGraph1.0快速入门，AI大模型企业级Agent开发实战！基于智能体的Text2SQL案例实战|RAG-码士集团",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S58",
+      "url": "https://zhuanlan.zhihu.com/p/79109594995",
+      "title": "LangGraph实战项目：从零手搓DeepResearch（三）——LangGraph多智能体搭建与部署 - 知乎",
+      "snippet": "October 22, 2025 - 上篇文章《LangGraph实战项目：从零手搓DeepResearch（二）——DeepResearch架构设计与实现》详细分享了如何基于 Pipeline-Agent 架构编写多智能体，实现了一个完整的 DeepResearch 应用。该系统通过任务规划、网络搜索和报告生成三个核心智能体的协同工作，通过代码完成了从问题分析到研究报告生成的全流程。",
+      "source_type": "ddgs",
+      "raw_text": "October 22, 2025 - 上篇文章《LangGraph实战项目：从零手搓DeepResearch（二）——DeepResearch架构设计与实现》详细分享了如何基于 Pipeline-Agent 架构编写多智能体，实现了一个完整的 DeepResearch 应用。该系统通过任务规划、网络搜索和报告生成三个核心智能体的协同工作，通过代码完成了从问题分析到研究报告生成的全流程。",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S59",
+      "url": "https://zhuanlan.zhihu.com/p/16062375637",
+      "title": "LangGraph：构建多代理动态工作流的开源框架，支持人工干预、循环、持久性等复杂工作流自动化 - 知乎",
+      "snippet": "January 2, 2025 - 项目官网：https://langchain-ai.github.io/langgraph/",
+      "source_type": "ddgs",
+      "raw_text": "January 2, 2025 - 项目官网：https://langchain-ai.github.io/langgraph/",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S60",
+      "url": "https://zhuanlan.zhihu.com/p/1934589308813156455",
+      "title": "LangGraph使用指南：构建高级AI工作流与多智能体系统 - 知乎",
+      "snippet": "LangGraph的核心概念和组件，包括图、节点、边和状态管理 · 如何构建基本的工作流和添加条件分支 · 如何设计和实现多智能体协作系统 · 如何与LangChain组件无缝集成 · 高级功能如并行执行、子图和持久化 · 性能优化技巧和最佳实践 · 常见问题的解决方案 · 实际应用案例 ·",
+      "source_type": "ddgs",
+      "raw_text": "LangGraph的核心概念和组件，包括图、节点、边和状态管理 · 如何构建基本的工作流和添加条件分支 · 如何设计和实现多智能体协作系统 · 如何与LangChain组件无缝集成 · 高级功能如并行执行、子图和持久化 · 性能优化技巧和最佳实践 · 常见问题的解决方案 · 实际应用案例 ·",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S61",
+      "url": "https://zhuanlan.zhihu.com/p/1906454826352637595",
+      "title": "深入理解LangGraph：构建智能AI工作流的新范式 - 知乎",
+      "snippet": "LangGraph在实际业务中有广泛的应用场景，让我们通过几个实际案例来理解它的强大之处。",
+      "source_type": "ddgs",
+      "raw_text": "LangGraph在实际业务中有广泛的应用场景，让我们通过几个实际案例来理解它的强大之处。",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S62",
+      "url": "https://github.com/jurnea/LangGraph-Chinese/blob/master/QuickStart.md",
+      "title": "LangGraph-Chinese/QuickStart.md at master · jurnea/LangGraph-Chinese",
+      "snippet": "LangGraph创建agent的中文文档. Contribute to jurnea/LangGraph-Chinese development by creating an account on GitHub.",
+      "source_type": "ddgs",
+      "raw_text": "LangGraph创建agent的中文文档. Contribute to jurnea/LangGraph-Chinese development by creating an account on GitHub.",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S63",
+      "url": "https://zhuanlan.zhihu.com/p/1981392181592871894",
+      "title": "Multi-Agent系统构建初探：基于LangGraph的长短期记忆管理实践指南 - 知乎",
+      "snippet": "December 8, 2025 - 2.LangGraph长短期记忆详解及案例说明：包含短期记忆实现、管理方法，长期记忆的实现方法，以及搭建了融合postgres数据库、集成Embedding服务进行语义搜索等可用于生产环境的真实案例。",
+      "source_type": "ddgs",
+      "raw_text": "December 8, 2025 - 2.LangGraph长短期记忆详解及案例说明：包含短期记忆实现、管理方法，长期记忆的实现方法，以及搭建了融合postgres数据库、集成Embedding服务进行语义搜索等可用于生产环境的真实案例。",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S64",
+      "url": "https://blog.csdn.net/m0_46311043/article/details/136303336",
+      "title": "langgraph开发入门初稿——简稿_langgraph 中文手册-CSDN博客",
+      "snippet": "February 26, 2024 - LangGraph 项目使用教程 langgraph项目地址:https://gitcode.com/gh_mirrors/la/langgraph 1. 项目的目录结构及介绍 LangGraph 项目的目录结构如下： langgraph/ ├── docs/ │ ├── README.md │ └── ...",
+      "source_type": "ddgs",
+      "raw_text": "February 26, 2024 - LangGraph 项目使用教程 langgraph项目地址:https://gitcode.com/gh_mirrors/la/langgraph 1. 项目的目录结构及介绍 LangGraph 项目的目录结构如下： langgraph/ ├── docs/ │ ├── README.md │ └── ...",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S65",
+      "url": "https://zhuanlan.zhihu.com/p/1945401093786940263",
+      "title": "LangGraph 深度解析：构建可靠、可控的 AI Agent 框架 - 知乎",
+      "snippet": "August 31, 2025 - 六、LangGraph 的局限性 · 1. 学习曲线较陡 · 2. 开发复杂度 · 3. 生态系统 · 七、最佳实践建议 · 1. 状态设计原则 · 2. 错误处理 · 3. 检查点策略 · 4. 性能优化 · 八、实战案例：客服助手系统 · 九、部署和运维 ·",
+      "source_type": "ddgs",
+      "raw_text": "August 31, 2025 - 六、LangGraph 的局限性 · 1. 学习曲线较陡 · 2. 开发复杂度 · 3. 生态系统 · 七、最佳实践建议 · 1. 状态设计原则 · 2. 错误处理 · 3. 检查点策略 · 4. 性能优化 · 八、实战案例：客服助手系统 · 九、部署和运维 ·",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S66",
+      "url": "https://zhuanlan.zhihu.com/p/699871014",
+      "title": "LangGraph 入门（1）-介绍 - 知乎",
+      "snippet": "我们的研究问题将探讨社交媒体与心理健康之间的关联。为了构建图，我使用了来自 langgraph 仓库的示例（https://github.com/langchain-ai/langgraph/tree/main），并调整它来设计上述三位代理的个性。在这篇文章中，我仅覆修改过的脚本：如果你想自己尝试笔记本，请参考这个链接（https://github.com/langchain-ai/langgraph/blob/main/examples/multi_agent/multi-agent-collaboration.ipynb）。",
+      "source_type": "ddgs",
+      "raw_text": "我们的研究问题将探讨社交媒体与心理健康之间的关联。为了构建图，我使用了来自 langgraph 仓库的示例（https://github.com/langchain-ai/langgraph/tree/main），并调整它来设计上述三位代理的个性。在这篇文章中，我仅覆修改过的脚本：如果你想自己尝试笔记本，请参考这个链接（https://github.com/langchain-ai/langgraph/blob/main/examples/multi_agent/multi-agent-collaboration.ipynb）。",
+      "fetched_at": "2026-05-21T16:18:47+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S67",
+      "url": "https://github.com/SuperWuYou/OpenClaw-Plugin-Tutorial-CN",
+      "title": "SuperWuYou/OpenClaw-Plugin-Tutorial-CN",
+      "snippet": "一份全面、系统的 OpenClaw 插件开发指南，帮助开发者快速掌握插件开发技能。`OpenClaw` `Plugin Development` `中文教程` `TypeScript` `LLM Agent` `AI Assistant`",
+      "source_type": "github",
+      "raw_text": "repo SuperWuYou/OpenClaw-Plugin-Tutorial-CN by SuperWuYou | ⭐17 forks 1 watchers 17 | lang HTML | topics  | pushed 2026-03-10T03:08:36Z updated 2026-04-28T13:20:10Z | open_issues 0 | license  | homepage  | 一份全面、系统的 OpenClaw 插件开发指南，帮助开发者快速掌握插件开发技能。`OpenClaw` `Plugin Development` `中文教程` `TypeScript` `LLM Agent` `AI Assistant`\n[owner] github profile: name=SuperWuYou | followers=2 | public_repos=28 | created=2019-09-05T08:26:49Z\n[README]\n# OpenClaw-Plugin-Tutorial-CN\n\n> 🇨🇳 OpenClaw 插件开发完整中文教程 - 从入门到精通\n\n[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)\n[![Language](https://img.shields.io/badge/lang-%E4%B8%AD%E6%96%87-red.svg)](README.md)\n[![OpenClaw](https://img.shields.io/badge/OpenClaw-Plugin-green.svg)]()\n\n一份全面、系统的 OpenClaw 插件开发指南，帮助开发者快速掌握插件开发技能。\n\n**Keywords**: `OpenClaw` `Plugin Development` `中文教程` `TypeScript` `LLM Agent` `AI Assistant` `插件开发`\n\n## 特色\n\n- 📚 从零开始的完整教程体系\n- 🚀 快速开始指南\n- 💡 丰富的代码示例\n- 📖 详细的 API 文档\n- 🎯 最佳实践指南\n\n## 适用于\n\n- OpenClaw 插件开发者\n- AI Agent 开发者\n- LLM 应用开发者\n\n## 本地预览\n\n本项目提供了一个简单的文档服务器，可以方便地预览所有 Markdown 文档。\n\n### 启动服务器\n\n```bash\npython server.py\n```\n\n启动后访问：http://localhost:9063\n\n### API 接口\n\n| 接口 | 说明 |\n|------|------|\n| `GET /api/files` | 获取所有 `.md` 文件列表 |\n| `GET /api/content?file=xxx.md` | 获取指定文件内容 |\n\n## 目录\n\n| 章节 | 内容 |\n|------|------|\n| [开发环境配置](./01-开发环境配置.md) | 项目启动、环境搭建、常见问题 |\n| [第一章：介绍](./01-介绍.md) | 什么是插件、为什么需要插件、适用人群 |\n| [第二章：快速开始](./02-快速开始.md) | 环境准备、创建第一个插件、测试插件 |\n| [第三章：核心概念](./03-核心概念.md) | 插件生命周期、API、配置系统、钩子系统 |\n| [第四章：基础教程](./04-基础教程.md) | 工具插件、钩子插件、HTTP 插件、CLI 插件 |\n| [第五章：进阶指南](./05-进阶指南.md) | 渠道插件、提供商插件、内存插件、生命周期管理 |\n| [第六章：API 文档](./06-API文档.md) | 完整的 API 参考文档 |\n| [第七章：实践示例](./07-实践示例.md) | 完整的插件示例代码 |\n| [第八章：最佳实践](./08-最佳实践.md) | 代码组织、错误处理、性能优化、安全 |\n| [第九章：FAQ](./09-FAQ.md) | 常见问题和解决方案 |\n| [第十章：生态系统](./10-生态系统.md) | 官方插件、社区资源、贡献指南 |\n| [第十一章：更新日志](./11-更新日志.md) | 版本历史、API 变更、迁移指南 |\n| [第十二章：附录](./12-附录.md) | 类型速查表、模板、代码片段 |\n\n## 快速导航\n\n### 新手入门\n\n如果您是第一次开发 OpenClaw 插件，建议按以下顺序阅读：\n\n1. [开发环境配置](./01-开发环境配置.md) - 搭建开发环境\n2. [介绍](./01-介绍.md) - 了解插件是什么\n3. [快速开始](./02-快速开始.md) - 创建您的第一个插件\n4. [核心概念](./03-核心概念.md) - 理解插件系统原理\n5. [基础教程](./04-基础教程.md) - 学习基本开发技能\n\n### 进阶学习\n\n如果您已经熟悉基础，想深入学习：\n\n1. [进阶指南](./05-进阶指南.md) - 渠道插件、提供商插件\n2. [API 文档](./06-API文档.md) - 详细 API 参考\n3. [实践示例](./07-实践示例.md) - 完整示例代码\n\n### 问题解决\n\n遇到问题时：\n\n1. [FAQ](./09-FAQ.md) - 查看常见问题\n2. [最佳实践](./08-最佳实践.md) - 改进代码质量\n3. [附录](./12-附录.md) - 速查表和模板\n\n## 插件类型概览\n\n| 类型 | 说明 | 复杂度 |\n|------|------|--------|\n| **工具插件** | 为 Agent 提供新工具 | ⭐ |\n| **钩子插件** | 响应系统事件 | ⭐⭐ |\n| **HTTP 插件** | 提供 HTTP API | ⭐⭐ |\n| **CLI 插件** | 添加命令行命令 | ⭐⭐ |\n| **服务插件** | 后台任务和服务 | ⭐⭐⭐ |\n| **提供商插件** | 模型提供商认证 | ⭐⭐⭐ |\n| **渠道插件** | 新消息平台支持 | ⭐⭐⭐⭐ |\n| **内存插件** | 长期记忆功能 | ⭐⭐⭐⭐ |\n\n## 开发环境要求\n\n| 要求 | 版本 |\n|------|------|\n| Node.js | 18.x 或更高 |\n| npm/pnpm | 最新稳定版 |\n| TypeScript | 5.x（可选但推荐） |\n| Python | 3.x（用于本地文档预览） |\n\n## 获取帮助\n\n- **文档问题**：在 GitHub 提交 Issue\n- **开发问题**：查看 FAQ 或社区讨论区\n- **Bug 报告**：在 GitHub Issues 提交\n\n## 贡献\n\n欢迎为本文档做出贡献！\n\n1. ",
+      "fetched_at": "2026-05-21T16:18:52+00:00",
+      "signal_score": 0.95
+    },
+    {
+      "id": "S68",
+      "url": "https://github.com/gaook/ai-agent-textbook",
+      "title": "gaook/ai-agent-textbook",
+      "snippet": "AI Agent 教科书：13 章中文教程 (LLM、ReAct、工具使用、MCP、记忆、规划、多智能体等)",
+      "source_type": "github",
+      "raw_text": "repo gaook/ai-agent-textbook by gaook | ⭐1 forks 0 watchers 1 | lang HTML | topics  | pushed 2026-04-28T07:56:37Z updated 2026-05-05T11:35:15Z | open_issues 0 | license  | homepage  | AI Agent 教科书：13 章中文教程 (LLM、ReAct、工具使用、MCP、记忆、规划、多智能体等)\n[owner] github profile: name=gaook | followers=0 | public_repos=23 | created=2012-10-26T08:55:41Z",
+      "fetched_at": "2026-05-21T16:18:52+00:00",
+      "signal_score": 0.95
+    },
+    {
+      "id": "S69",
+      "url": "https://github.com/qwq112-2/llm_agent_tutorial_site",
+      "title": "qwq112-2/llm_agent_tutorial_site",
+      "snippet": "从 0 到 LLM / Agent 算法工程师 — 系统性中文教程站（Astro Starlight）",
+      "source_type": "github",
+      "raw_text": "repo qwq112-2/llm_agent_tutorial_site by qwq112-2 | ⭐0 forks 0 watchers 0 | lang CSS | topics  | pushed 2026-05-13T10:52:22Z updated 2026-05-13T10:52:58Z | open_issues 0 | license  | homepage https://llmagenttutorialsite.vercel.app | 从 0 到 LLM / Agent 算法工程师 — 系统性中文教程站（Astro Starlight）",
+      "fetched_at": "2026-05-21T16:18:52+00:00",
+      "signal_score": 0.95
+    },
+    {
+      "id": "S70",
+      "url": "https://gitee.com/site",
+      "title": "gitee user site",
+      "snippet": "gitee profile: name=wlg | followers=0 | public_repos=0 | created=2015-03-27T20:10:09+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user site (type User) https://gitee.com/site\ngitee profile: name=wlg | followers=0 | public_repos=0 | created=2015-03-27T20:10:09+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S71",
+      "url": "https://gitee.com/site_site",
+      "title": "gitee user site_site",
+      "snippet": "gitee profile: name=斯特 | followers=0 | public_repos=0 | created=2024-01-24T16:10:22+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user site_site (type User) https://gitee.com/site_site\ngitee profile: name=斯特 | followers=0 | public_repos=0 | created=2024-01-24T16:10:22+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S72",
+      "url": "https://gitee.com/site-1",
+      "title": "gitee user site-1",
+      "snippet": "gitee profile: name=site-1 | followers=0 | public_repos=0 | created=2023-06-16T14:06:42+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user site-1 (type User) https://gitee.com/site-1\ngitee profile: name=site-1 | followers=0 | public_repos=0 | created=2023-06-16T14:06:42+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S73",
+      "url": "https://gitee.com/the-site",
+      "title": "gitee user the-site",
+      "snippet": "gitee profile: name=常辰 | followers=0 | public_repos=0 | created=2023-09-13T12:13:13+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user the-site (type User) https://gitee.com/the-site\ngitee profile: name=常辰 | followers=0 | public_repos=0 | created=2023-09-13T12:13:13+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S74",
+      "url": "https://gitee.com/on-site",
+      "title": "gitee user on-site",
+      "snippet": "gitee profile: name=在现场 | followers=0 | public_repos=0 | created=2023-10-29T16:56:42+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user on-site (type User) https://gitee.com/on-site\ngitee profile: name=在现场 | followers=0 | public_repos=0 | created=2023-10-29T16:56:42+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S75",
+      "url": "https://gitee.com/site1",
+      "title": "gitee user site1",
+      "snippet": "gitee profile: name=wlg1 | followers=0 | public_repos=0 | created=2015-03-27T20:15:31+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user site1 (type User) https://gitee.com/site1\ngitee profile: name=wlg1 | followers=0 | public_repos=0 | created=2015-03-27T20:15:31+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S76",
+      "url": "https://gitee.com/my-site",
+      "title": "gitee user my-site",
+      "snippet": "gitee profile: name=弹钢琴紫安 | followers=0 | public_repos=0 | created=2021-03-26T09:58:38+08:00",
+      "source_type": "gitee",
+      "raw_text": "gitee user my-site (type User) https://gitee.com/my-site\ngitee profile: name=弹钢琴紫安 | followers=0 | public_repos=0 | created=2021-03-26T09:58:38+08:00",
+      "fetched_at": "2026-05-21T16:19:06+00:00",
+      "signal_score": 0.9
+    },
+    {
+      "id": "S77",
+      "url": "https://blog.csdn.net/2401_82469710/article/details/140375419",
+      "title": "LangChain Agent最全教程学习【LLM大模型】_longchain agent-CSDN博客",
+      "snippet": "July 12, 2024 - 文章浏览阅读1.7k次，点赞14次，收藏23次。LangChain Agent的终极指南，本教程是您使用 Python 创建第一个agent的重要指南，请立即开始你的 LLM 开发之旅。_longchain agent",
+      "source_type": "ddgs",
+      "raw_text": "July 12, 2024 - 文章浏览阅读1.7k次，点赞14次，收藏23次。LangChain Agent的终极指南，本教程是您使用 Python 创建第一个agent的重要指南，请立即开始你的 LLM 开发之旅。_longchain agent",
+      "fetched_at": "2026-05-21T16:19:41+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S78",
+      "url": "https://zhuanlan.zhihu.com/p/712459598",
+      "title": "LLM(大语言模型)「Agent」开发教程-LangChain（三） - 知乎",
+      "snippet": "v1.0官方文档｜最新文档 一、LangChain入门开发教程：Model I/O 二、基于LangChain的RAG开发教程 · LangChain是一个能够利用大语言模型（LLM，Large Language Model）能力进行快速应用开发的框架： · 高度抽象组件，可以像搭积木一样，使用LangChain的组件来实现我们的应用 · 集成外部数据到LLM中，比如API接口数据、文件、外部应用等； · 提供了许多可自定义的LLM高级能力，比如Agent、RAG等等；",
+      "source_type": "ddgs",
+      "raw_text": "v1.0官方文档｜最新文档 一、LangChain入门开发教程：Model I/O 二、基于LangChain的RAG开发教程 · LangChain是一个能够利用大语言模型（LLM，Large Language Model）能力进行快速应用开发的框架： · 高度抽象组件，可以像搭积木一样，使用LangChain的组件来实现我们的应用 · 集成外部数据到LLM中，比如API接口数据、文件、外部应用等； · 提供了许多可自定义的LLM高级能力，比如Agent、RAG等等；",
+      "fetched_at": "2026-05-21T16:19:41+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S79",
+      "url": "https://blog.csdn.net/2301_81888214/article/details/140319255",
+      "title": "LLM大模型：快速入门Agent看完这篇足够了_llm-math-CSDN博客",
+      "snippet": "July 10, 2024 - LangChain Agent的终极指南，本教程是您使用 Python 创建第一个agent的重要指南，请立即开始你的 LLM 开发之旅。",
+      "source_type": "ddgs",
+      "raw_text": "July 10, 2024 - LangChain Agent的终极指南，本教程是您使用 Python 创建第一个agent的重要指南，请立即开始你的 LLM 开发之旅。",
+      "fetched_at": "2026-05-21T16:19:41+00:00",
+      "signal_score": 0.4
+    },
+    {
+      "id": "S80",
+      "url": "https://blog.csdn.net/l8947943/article/details/137091281",
+      "title": "AI Agent（LLM Agent）入门解读-CSDN博客",
+      "snippet": "March 27, 2024 - 本文详细阐述了AIAgent的概念，包括其组成部分（感知、决策和行动模块），强调了LLM在规划决策中的核心作用。通过HuggingFace的案例展示了AIAgent的实际应用，以及如何上手学习和使用Transformer等技术。 · 摘要生成于 C知道 ，由 DeepSeek-R1 满血版支持， 前往体验 > AI Agent可以理解为一个智能体，包括感知模块、规划决策模块和行动模块，类似于人类的五官、大脑和肢体。它能帮助人类处理复杂的任务，并能根据环境反馈进行学习和调整。",
+      "source_type": "ddgs",
+      "raw_text": "March 27, 2024 - 本文详细阐述了AIAgent的概念，包括其组成部分（感知、决策和行动模块），强调了LLM在规划决策中的核心作用。通过HuggingFace的案例展示了AIAgent的实际应用，以及如何上手学习和使用Transformer等技术。 · 摘要生成于 C知道 ，由 DeepSeek-R1 满血版支持， 前往体验 > AI Agent可以理解为一个智能体，包括感知模块、规划决策模块和行动模块，类似于人类的五官、大脑和肢体。它能帮助人类处理复杂的任务，并能根据环境反馈进行学习和调整。",
+      "fetched_at": "2026-05-21T16:19:41+00:00",
+      "signal_score": 0.4
+    }
+  ],
+  "localized_md": {
+    "fr": "# Rapport de Cartographie de Recherche\n\n**Demande** : Nous recherchons 5 développeurs chinois ayant une expérience pratique dans les domaines AI Agent / RAG / LangGraph, idéalement avec un GitHub, un blog ou des projets publics.\n\n> Pour la demande « Nous recherchons 5 développeurs chinois ayant une expérience pratique dans les domaines AI Agent / RAG / LangGraph, idéalement avec un GitHub, un blog ou des projets publics », 80 sources ont été consultées, dédupliquées et extraites de manière evidence-bound. Après vérification des citations de certitude et révision par des relecteurs inter-modèles, 3 candidats ont été finalement recommandés : He Xingyu, itheima-teach, xyy0505. Ceux qui n'ont pas passé la révision ont été écartés ou déclassés. Toutes les conclusions sont accompagnées de citations traçables.\n\n## Candidats Recommandés\n\n### 1. He Xingyu · Global 46.4 / 100 · Confiance high\n`hexy-sindy`\n\n| Dimension | Score | Justification |\n|---|---:|---|\n| Adéquation à l'orientation | 85 | Déclare se concentrer sur RAG et AI Agent, correspondant à deux des trois orientations cibles. [S25] |\n| Profondeur d'ingénierie | 50 | La bio mentionne RAG et les agents mais aucune profondeur technique ou artefact n'est montré. [S25] |\n| Conscience du risque | 21 | Aucune preuve de tests, de gestion des erreurs ou de pratiques de robustesse. ⚠ Aucune preuve traçable (déclassé après vérification des evidence_ids) |\n| Habitudes d'ingénierie | 30 | Seulement 1 dépôt public, pas de documentation/historique de commits visible ; faible signal d'activité. [S25] |\n| Preuve d'influence | 25 | Zéro abonnés et aucune validation externe comme des étoiles ou des citations. [S25] |\n\n**Orientation Technique** : RAG · AI Agent\n\n**Cartographie des Compétences** : Développement d'applications de grands modèles · Agents intelligents · RAG\n\n**Lien Public** : [https://gitee.com/hexy-sindy](https://gitee.com/hexy-sindy)\n\n**Raison de la Recommandation** : Alignement directionnel mais preuves éparses sur toutes les dimensions techniques.\n\n**Preuves (Traçables)** :\n- [S25](https://gitee.com/hexy-sindy) « bio=Développement d'applications de grands modèles, agents intelligents, RAG. »\n\n**Risques / Incertitudes** :\n- Une seule source de preuve (une déclaration de haute confiance suggère une vérification multi-sources)\n\n### 2. itheima-teach · Global 45.6 / 100 · Confiance high\n`itheima-teach`\n\n| Dimension | Score | Justification |\n|---|---:|---|\n| Adéquation à l'orientation | 95 | Nomme explicitement RAG, Multi-Agent et MCP comme domaines d'intérêt principaux. [S6] |\n| Profondeur d'ingénierie | 36 | Rev"
+  }
+}
