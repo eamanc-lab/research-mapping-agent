@@ -16,7 +16,7 @@ from core.errors import LLMError
 from core.llm.base import LLMClient
 from core.llm.decorators import FallbackDecorator, LoggingDecorator, RetryDecorator
 from core.llm.mock import MockLLMClient
-from core.llm.openai_compatible import QWEN_BASE_URL, OpenAICompatibleClient
+from core.llm.openai_compatible import GEMINI_BASE_URL, QWEN_BASE_URL, OpenAICompatibleClient
 from core.trace import TraceStore
 
 
@@ -35,9 +35,21 @@ def _build_openai(spec: LLMSpec) -> LLMClient:
     )
 
 
+def _build_gemini(spec: LLMSpec) -> LLMClient:
+    # Gemini's OpenAI-compatible endpoint accepts the same wire protocol. We
+    # reuse OpenAICompatibleClient unchanged — provider is "gemini" only for
+    # trace/log clarity (so a Reviewer call is obviously cross-model).
+    return OpenAICompatibleClient(
+        "gemini", spec.model, os.environ.get("GEMINI_API_KEY"),
+        base_url=GEMINI_BASE_URL,
+        temperature=spec.temperature, max_tokens=spec.max_tokens,
+    )
+
+
 _BUILDERS: dict[str, Callable[[LLMSpec], LLMClient]] = {
     "qwen": _build_qwen,
     "openai": _build_openai,
+    "gemini": _build_gemini,
     "mock": lambda spec: MockLLMClient(),
 }
 

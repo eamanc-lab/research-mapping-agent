@@ -19,7 +19,9 @@ import json
 import re
 from typing import Any
 
-from core.llm.base import LLMClient
+from typing import Iterator
+
+from core.llm.base import LLMClient, StreamChunk
 from core.schema import LLMResponse, ToolCall, Usage
 
 WORKFLOW = [
@@ -110,6 +112,17 @@ class MockLLMClient(LLMClient):
         if handler:
             return _text(json.dumps(handler(_payload(messages)), ensure_ascii=False))
         return _text("ok")
+
+    def generate_stream(self, messages, tools=None, temperature=None,
+                        max_tokens=None, meta=None) -> Iterator[StreamChunk]:
+        """Same decisions as `generate`, but the (rare) narrative text is
+        chunked so the no-key demo still types out live. Structured/tool
+        responses carry no text → just the final chunk, exactly like real."""
+        resp = self.generate(messages, tools, temperature, max_tokens, meta)
+        if resp.text and not resp.tool_calls:
+            for i in range(0, len(resp.text), 8):
+                yield StreamChunk("text", delta=resp.text[i:i + 8])
+        yield StreamChunk("final", response=resp)
 
     # -- orchestrator: emit the next not-yet-done workflow tool ------------- #
     def _orchestrate(self, messages: list[dict[str, Any]]) -> LLMResponse:
