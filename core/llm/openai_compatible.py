@@ -1,6 +1,6 @@
 """One implementation covers OpenAI *and* 通义千问 — DashScope exposes an
 OpenAI-compatible endpoint, so the only difference is base_url + api key env.
-This is exactly the 粉象 AI Brain `BaiLianAIGCServiceImpl` insight (talk to
+This is exactly the prior in-house `BaiLianAIGCServiceImpl` insight (talk to
 DashScope through `/compatible-mode/v1`), expressed in ~40 lines of Python."""
 
 from __future__ import annotations

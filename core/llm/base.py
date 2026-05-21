@@ -1,7 +1,7 @@
 """The one abstraction every model provider implements.
 
-Mirrors 粉象 AI Brain's `AIGCService`: a single `generate` entry point plus a
-provider tag.
+Mirrors the prior in-house framework's `AIGCService`: a single `generate`
+entry point plus a provider tag.
 
 `generate` stays synchronous: structured node turns (Planner/Extractor/Ranker
 /Reviewer) must validate a *whole* JSON document against Pydantic — a half

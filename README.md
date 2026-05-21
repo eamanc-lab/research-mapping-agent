@@ -4,7 +4,7 @@
 产出**每个结论都可溯源**的 Markdown 报告与结构化 JSON。
 
 不是用 LangChain / LangGraph，而是**自研一套精简 Agent 框架**（Agent Loop + Tool Use +
-可插拔模型 + Trace），思路移植自我此前在 Java 工程「粉象 AI Brain」里写的 Agent 框架——
+可插拔模型 + Trace），思路移植自我此前在某个 Java 工程里写过的 Agent 框架——
 这道题的核心不是工具质量（数据可 mock），而是**用工程手段把模型输出管稳**。
 
 ```
@@ -111,11 +111,11 @@ python cli.py --serve
 
 | 层 | 文件 | 设计 |
 |---|---|---|
-| 模型抽象 | `core/llm/` | 单接口 `LLMClient.generate`（+ 可选 `generate_stream` token 流式，**仅**用于对话叙述/追问；结构化节点仍整体返回过 Pydantic）；OpenAI Chat Completions 为统一线协议；千问走 DashScope `/compatible-mode/v1`。装饰器三明治 `Fallback(Logging(Retry(raw)))`——移植自 AI Brain 最高 ROI 的模式，流式下首 token 前可重试/兜底、Logging 仍落全量一条 |
+| 模型抽象 | `core/llm/` | 单接口 `LLMClient.generate`（+ 可选 `generate_stream` token 流式，**仅**用于对话叙述/追问；结构化节点仍整体返回过 Pydantic）；OpenAI Chat Completions 为统一线协议；千问走 DashScope `/compatible-mode/v1`。装饰器三明治 `Fallback(Logging(Retry(raw)))`——移植自此前 Java 工程里最高 ROI 的模式，流式下首 token 前可重试/兜底、Logging 仍落全量一条 |
 | Agent Loop | `core/agent_loop.py` | ReAct；硬轮数上限；**tool_call/tool_result 强制配对回填（空也回填）**；连续同名调用→死循环阀强制出文本；无 tool_call 即终止；report 安全网 |
-| Tool 抽象 | `core/tool.py` | `@tool` + Pydantic 入参 → 自动生成 function-calling schema（Pydantic 优雅替代 AI Brain 的 Java 反射）；dispatch 时校验，非法参数抛可恢复错误 |
+| Tool 抽象 | `core/tool.py` | `@tool` + Pydantic 入参 → 自动生成 function-calling schema（Pydantic 优雅替代此前 Java 工程里的反射方案）；dispatch 时校验，非法参数抛可恢复错误 |
 | 结构化校验 | `core/schema.py` + `core/llm/utils.py` | 每个工具 I/O、最终报告都是 Pydantic 模型；LLM 输出 `model_validate`，失败把错误**喂回让模型自修一次**再兜底 |
-| Trace | `core/trace.py` | SQLite 仿 AI Brain `llm_call_log`：每次 LLM 请求/响应/usage/延迟/错误 + 时间线事件全入库；进程内 pub/sub 推 SSE。**可观测·可复写·可调试** |
+| Trace | `core/trace.py` | SQLite 沿用此前 Java 工程里的 `llm_call_log` 思路：每次 LLM 请求/响应/usage/延迟/错误 + 时间线事件全入库；进程内 pub/sub 推 SSE。**可观测·可复写·可调试** |
 | 节点 | `nodes/` | 6 个核心节点 + `translate_report` 多语言工具，各是一个 Tool；提示词分片在 `prompts/`（非单条巨型 prompt） |
 | 数据源 | `datasources/` | `SearchProvider` 抽象 + `ProviderError`（区分 0 命中 vs 瞬时失败）+ 7 类真实源（GitHub/Gitee/HuggingFace/Juejin/arXiv/Wikipedia/DDGS（site: 白名单）） + `local_mock`；每条 `SourceDoc` 带 `signal_score` 先验；SQLite 按 (provider,query) 缓存 |
 

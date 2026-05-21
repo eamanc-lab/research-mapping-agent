@@ -1,5 +1,5 @@
-"""The ReAct agent loop — the distilled essence of 粉象 AI Brain's
-`AgentLoopExecutor`, including the bugs they paid for:
+"""The ReAct agent loop — the distilled essence of a prior in-house Java
+framework's `AgentLoopExecutor`, including the bugs we paid for:
 
   * hard round cap (no infinite loops);
   * **paired tool_call/tool_result write-back even when the result is empty**
@@ -9,7 +9,7 @@
   * a deterministic safety net so a report ALWAYS exists.
 
 Nodes are tools; the loop is generic and knows nothing about Planner/Searcher
-/etc. RunContext is the shared scratchpad (AI Brain's PlanState), kept out of
+/etc. RunContext is the shared scratchpad (the prior framework's PlanState), kept out of
 the prompt — the model only ever sees compact tool summaries (token/cost
 control), while the full intermediate state is persisted for replay.
 """

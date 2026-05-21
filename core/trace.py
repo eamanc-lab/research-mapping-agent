@@ -1,5 +1,5 @@
-"""SQLite trace store — the Python port of 粉象 AI Brain's `llm_call_log`
-table + replay console. Satisfies the three requirements verbatim:
+"""SQLite trace store — the Python port of a prior in-house framework's
+`llm_call_log` table + replay console. Satisfies the three requirements verbatim:
 
   * 可被观察  — every LLM call (request/response/usage/latency/error) and
                every timeline event is a queryable row.

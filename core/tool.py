@@ -1,7 +1,7 @@
 """Tool abstraction.
 
-粉象 AI Brain generated its function-calling schema via Java reflection over
-annotated input classes (`ToolSchemaBuilder`). Pydantic does the same thing
+The prior in-house Java framework generated its function-calling schema via
+reflection over annotated input classes (`ToolSchemaBuilder`). Pydantic does the same thing
 far more elegantly: one model is the input contract, the JSON schema handed
 to the model, *and* the validator for whatever the model sends back.
 

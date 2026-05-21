@@ -12,8 +12,8 @@
   检索 → 候选筛选 → 证据归因 → 质量复核 → 报告（Markdown + 结构化 JSON）。
 - **核心立意**：题目明说「不是考谁 prompt 更长」。评的是**工作流拆解、中间状态管理、不确定信息
   处理、用工程手段压幻觉与失败风险**。所以本工程一切取舍都向「让模型输出稳定可控」倾斜。
-- **框架**：**自研精简 Agent 框架，不用 LangChain/LangGraph**。思路移植自用户自己的「粉象 AI
-  Brain」Java Agent 框架（Agent Loop + Tool Use + 可插拔件 + 类 LLM-log 的 trace store）。
+- **框架**：**自研精简 Agent 框架，不用 LangChain/LangGraph**。思路移植自我此前在某个
+  Java 工程里写过的 Agent 框架（Agent Loop + Tool Use + 可插拔件 + 类 LLM-log 的 trace store）。
 - **去向**：将作为**开源仓库**提交。故密钥零硬编码、`.env` 不入库、规范优先。
 - **技术栈**：Python；主循环=通义千问 `qwen-plus`（DashScope OpenAI 兼容模式）+ Reviewer=
   Google Gemini `gemini-2.5-flash`（OpenAI 兼容端点，跨模型；OpenAI gpt-4o-mini 仍可一行切回）；
@@ -58,7 +58,7 @@ cli.py config.yaml pyproject.toml README.md .env.example
 
 | 设计 | 出发点 / 背景 |
 |------|---------------|
-| **自研框架，不用 LangGraph** | 题目允许自实现状态机；自研能完整展示「我懂 Agent 怎么转」，且复用用户已验证的粉象 AI Brain 范式。固定 DAG 不算真 Agent。 |
+| **自研框架，不用 LangGraph** | 题目允许自实现状态机；自研能完整展示「我懂 Agent 怎么转」，且复用我此前在 Java 工程里跑通的范式。固定 DAG 不算真 Agent。 |
 | **节点即工具，Orchestrator 编排** | 六核心 Tool + `translate_report`（多语言追问场景），Agent 在循环里**自行决定调用顺序**（系统提示给「默认推荐工作流」但允许偏离，如 Reviewer 判证据不足 → 自己回头二次搜索；用户问"出日语报告" → 调 translate_report 不重跑流程）。对应评估维度「状态流/可扩展性/避免单条长 prompt」(20%)。 |
 | **模型可插拔 + OpenAI 统一契约** | 所有模型逻辑过 `llm/base.LLMClient` + factory，节点零硬编码 provider。OpenAI Chat Completions 作线协议 → 任意兼容厂商即插即用。 |
 | **主/审跨模型** | 主循环千问、Reviewer 用 Google Gemini（走 OpenAI 兼容端点）——**模型不能给自己的幻觉打分**。换厂家只动 `config.yaml` 的 `reviewer.provider / model`（已注册 `gemini` builder，OpenAI 仍保留）；无 reviewer key 时如实降级单模型并在报告标注，不假装。 |

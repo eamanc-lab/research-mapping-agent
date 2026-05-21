@@ -1,10 +1,10 @@
-"""The 粉象 AI Brain "decorator sandwich", ported.
+"""A prior in-house framework's "decorator sandwich", ported.
 
 Assembly (see factory): Fallback( Logging( Retry( raw ) ), [fallback clients] )
 
   * Retry    — exponential backoff within one provider (transient failures)
   * Logging  — writes one llm_call_log row + a trace event per attempt; the
-               single highest-ROI pattern from AI Brain. Never throws.
+               single highest-ROI pattern from that framework. Never throws.
   * Fallback — on a hard provider failure, walk an ordered chain (e.g.
                qwen-plus → qwen-turbo → mock) so a demo never dies on a 500.
 
