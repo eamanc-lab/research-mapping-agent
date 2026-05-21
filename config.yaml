@@ -14,10 +14,12 @@ llm:
     # + repair bump (core/llm/utils) keeps it safe at bounded cost.
     max_tokens: 4096
   # Reviewer runs on a DIFFERENT provider on purpose: a model should not grade
-  # its own hallucinations (cross-model verification).
+  # its own hallucinations (cross-model verification). Gemini exposes an
+  # OpenAI-compatible endpoint, so we keep one client implementation and just
+  # swap base_url + key.
   reviewer:
-    provider: openai
-    model: gpt-4o-mini
+    provider: gemini
+    model: gemini-2.5-flash
     temperature: 0.0
     max_tokens: 1536
   # Ordered fallback chain for the main client (used by FallbackDecorator).
@@ -28,19 +30,31 @@ llm:
       model: mock-1
 
 agent:
-  max_rounds: 8                 # hard cap on the ReAct loop
+  max_rounds: 10                # hard cap on the ReAct loop (default workflow
+                                # ~6 steps + second-search round-trip + a couple
+                                # of slack rounds for the dead-loop valve)
   follow_up_max_rounds: 6       # hard cap for a conversational follow-up turn
   tool_result_max_chars: 8000   # truncate tool results fed back to the model
   dead_loop_threshold: 2        # N consecutive identical tool calls -> force text
+  compact_at_prompt_tokens: 60000  # compact history when last prompt > this
+                                   # (real token count from LLM usage, not estimate)
+  compact_at_message_count: 30     # fallback when prompt_tokens not available
 
 retry:
   max_attempts: 3               # per LLM call, exponential backoff
   base_delay: 1.0
 
 search:
-  default_top_k: 6
+  # per provider per query. With 7 providers x ~4 planner queries that's a
+  # ~112-source theoretical ceiling, well-paired with max_total_sources=80
+  # after the signal-score-aware trim below.
+  default_top_k: 4
   cache_ttl_hours: 24
-  providers: [ddgs, wikipedia, github]   # order = preference
+  # Order = preference. github/gitee/huggingface are highest-signal (author's
+  # own surfaces); juejin/zhihu are good Chinese-developer blog coverage;
+  # arxiv adds engineering-depth signal; ddgs is the meta-search workhorse
+  # (now site-whitelisted, see ddgs_site_whitelist below).
+  providers: [github, gitee, huggingface, juejin, arxiv, wikipedia, ddgs]
   max_sources_per_extract: 24            # hard cap of sources sent to the
                                          # extractor LLM (real search returns
                                          # 100+; unbounded => context 400)
@@ -48,6 +62,11 @@ search:
   extract_batch_size: 6                  # extractor processes sources in small
                                          # batches; a batch that trips content
                                          # moderation / fails is skipped, not fatal
+  # DDGS site whitelist: only return hits from these domains (set [] to disable
+  # filtering and let DDGS return the full open-web pool — original behavior).
+  ddgs_site_whitelist:
+    [github.com, gitee.com, huggingface.co, juejin.cn, zhihu.com,
+     bilibili.com, arxiv.org, infoq.cn, csdn.net]
 
 github:
   token_env: GITHUB_TOKEN

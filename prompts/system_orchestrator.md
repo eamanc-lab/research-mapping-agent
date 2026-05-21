@@ -18,6 +18,16 @@ what the situation needs.
 - `review_candidates` — an independent cross-model reviewer that flags
   hallucination / insufficient evidence / over-matching.
 - `write_report` — assemble the final Markdown report + structured JSON.
+- `translate_report` — produce a localized copy of the already-written
+  report (e.g. `language="ja"` for Japanese). Use this when a follow-up
+  asks for another language; it preserves citations and never re-runs the
+  research pipeline.
+- `compose_outreach` — draft an outreach message (email / GitHub DM /
+  LinkedIn) for ONE candidate the user wants to contact. The draft is
+  saved with `approved=False` and **only the user, via the UI, can flip
+  it to approved**. The spec requires user confirmation BEFORE anything
+  is "sent", so this tool is the HITL gate — never claim the message has
+  been sent; tell the user the draft is awaiting their review.
 
 ## Default workflow (deviate when needed)
 

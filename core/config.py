@@ -10,6 +10,8 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, field_validator
 
+from core.schema import DIMENSIONS  # safe: schema imports nothing from config
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -60,6 +62,7 @@ class Config(BaseModel):
     fallback: list[LLMSpec]
     max_rounds: int = 8
     follow_up_max_rounds: int = 6
+    max_run_tokens: int = 200_000  # hard per-run token budget (cost control)
     tool_result_max_chars: int = 8000
     dead_loop_threshold: int = 2
     retry_max_attempts: int = 3
@@ -70,13 +73,30 @@ class Config(BaseModel):
     search_max_extract: int = 24
     search_max_total: int = 80
     search_extract_batch: int = 6
+    # Empty list = no whitelist (original DDGS open-web behavior); otherwise
+    # ddgs queries are auto-rewritten with `site:` disjunction to bias results
+    # toward developer-authored / high-signal surfaces (`DdgsProvider._rewrite`).
+    ddgs_site_whitelist: list[str] = []
     github_token_env: str = "GITHUB_TOKEN"
+    # History-compaction thresholds (used by AgentLoop._maybe_compact). Real
+    # config-driven values now flow in instead of the hard-coded getattr
+    # defaults that an earlier draft of the compaction code carried.
+    compact_at_prompt_tokens: int = 60_000
+    compact_at_message_count: int = 30
     scoring_weights: dict[str, float]
     trace_db_path: str = "runs/trace.db"
 
     @field_validator("scoring_weights")
     @classmethod
-    def _weights_sum_to_one(cls, v: dict[str, float]) -> dict[str, float]:
+    def _weights_valid(cls, v: dict[str, float]) -> dict[str, float]:
+        # the key set must be EXACTLY the rubric dimensions — a missing or
+        # extra key would silently skew the deterministic weighted aggregation
+        if set(v) != set(DIMENSIONS):
+            missing = sorted(set(DIMENSIONS) - set(v))
+            extra = sorted(set(v) - set(DIMENSIONS))
+            raise ValueError(
+                f"scoring_weights keys must equal DIMENSIONS {DIMENSIONS}; "
+                f"missing={missing} extra={extra}")
         total = sum(v.values())
         if abs(total - 1.0) > 1e-6:
             raise ValueError(f"scoring weights must sum to 1.0, got {total}")
@@ -98,6 +118,7 @@ def load_config(path: str | Path | None = None) -> Config:
         fallback=[LLMSpec(**x) for x in raw["llm"]["fallback"]],
         max_rounds=raw["agent"]["max_rounds"],
         follow_up_max_rounds=raw["agent"].get("follow_up_max_rounds", 6),
+        max_run_tokens=raw["agent"].get("max_run_tokens", 200_000),
         tool_result_max_chars=raw["agent"]["tool_result_max_chars"],
         dead_loop_threshold=raw["agent"]["dead_loop_threshold"],
         retry_max_attempts=raw["retry"]["max_attempts"],
@@ -108,7 +129,10 @@ def load_config(path: str | Path | None = None) -> Config:
         search_max_extract=raw["search"].get("max_sources_per_extract", 24),
         search_max_total=raw["search"].get("max_total_sources", 80),
         search_extract_batch=raw["search"].get("extract_batch_size", 6),
+        ddgs_site_whitelist=raw["search"].get("ddgs_site_whitelist", []),
         github_token_env=raw["github"]["token_env"],
+        compact_at_prompt_tokens=raw["agent"].get("compact_at_prompt_tokens", 60_000),
+        compact_at_message_count=raw["agent"].get("compact_at_message_count", 30),
         scoring_weights=raw["scoring"]["weights"],
         trace_db_path=raw["trace"]["db_path"],
     )
