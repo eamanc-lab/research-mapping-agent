@@ -15,8 +15,17 @@ CRITICAL rules:
 - Extract ONLY people who actually appear in `sources`. If the sources name
   no concrete person, return {"candidates":[]}.
 - Every candidate MUST have ≥1 `evidence` item whose `source_id` is the `id`
-  of a source in INPUT_JSON, and whose `quote` is copied **verbatim** from
-  that source's `raw_text`. No quote → do not include the person.
+  of a source in INPUT_JSON, and whose `quote` is a **CONTIGUOUS SUBSTRING**
+  of that source's `raw_text` (after whitespace/case normalization).
+  - Copy character-by-character. Do NOT paraphrase, summarize, translate or
+    compress.
+  - Do NOT insert ellipsis (…) or rewrite punctuation; pick a shorter
+    continuous span instead.
+  - If you can't find a continuous span that proves the claim, OMIT the
+    evidence — omission is correct, fabrication is the worst failure.
+  - A real `source_id` + a non-substring `quote` will be stripped by the
+    downstream code-level grounding check, and the candidate may be dropped
+    altogether. Don't risk it: pick a quote you can actually point to.
 - Never invent URLs, repos, employers or facts. If a field is unknown leave
   it empty (`[]` or `""`). It is correct to return fewer people.
 - `id`: stable handle, prefer `gh:<login>` from a GitHub source, else a name

@@ -2,10 +2,13 @@
 
 Two layers of control:
   1. prompt: evidence-bound extraction (verbatim quote + source_id or omit).
-  2. code (zero-token, deterministic): every evidence.source_id must exist in
-     the retrieved source set; dangling citations are stripped and any
-     candidate left with no valid evidence is dropped. This mechanically
-     kills fabricated links/sources before they ever reach ranking."""
+  2. code (zero-token, deterministic): every evidence must (a) cite a
+     source_id that exists, (b) carry a `quote` verbatim-present
+     (whitespace/case-insensitive) in that source's text, and (c) have an
+     empty url or one equal to the cited source's url. Anything failing is
+     stripped; a candidate with no grounded evidence is dropped. A real
+     source_id + fabricated quote no longer slips through — this is the
+     teeth behind the evidence-bound promise."""
 
 from __future__ import annotations
 
@@ -15,7 +18,7 @@ import prompts
 from core.llm.utils import llm_json
 from core.schema import CandidateRecord
 from core.tool import tool
-from nodes._common import meta
+from nodes._common import meta, quote_grounded, url_consistent
 
 
 class ExtractInput(BaseModel):
@@ -52,14 +55,18 @@ def extract_candidates(ctx, args: ExtractInput) -> dict:
         return {"summary": "no sources yet — call search_web first",
                 "model_view": {"candidates": []}}
 
-    # Prefer higher-signal sources (GitHub > mock corpus > generic web), cap
-    # total, and process in SMALL BATCHES with per-batch fault isolation.
-    # Real web snippets can trip the model's content-moderation (a real
-    # DashScope `data_inspection_failed` 400 we hit live), or be oversized —
-    # batching means one bad snippet only loses its own batch, not the run.
+    # Prefer higher-signal sources (signal_score, the table-driven prior in
+    # core.schema.SOURCE_SIGNAL), cap total, and process in SMALL BATCHES with
+    # per-batch fault isolation. Real web snippets can trip the model's
+    # content-moderation (a real DashScope `data_inspection_failed` 400 we hit
+    # live), or be oversized — batching means one bad snippet only loses its
+    # own batch, not the run. Sorting by signal_score puts author-owned
+    # surfaces (github / hf / gitee / arxiv) at the front of the LLM context,
+    # making the strongest evidence cheapest to pay attention to.
     ranked_src = sorted(
         ctx.sources,
-        key=lambda s: {"github": 0, "mock": 1}.get(s.source_type, 2),
+        key=lambda s: (-float(getattr(s, "signal_score", 0.4) or 0.4),
+                       s.source_type),
     )[: ctx.cfg.search_max_extract]
 
     sys = prompts.load("extractor")
@@ -91,20 +98,34 @@ def extract_candidates(ctx, args: ExtractInput) -> dict:
                  "reason": f"{type(e).__name__}: {str(e)[:160]}"},
             )
 
-    valid = ctx.source_ids()
+    # Deterministic grounding: source_id must exist AND quote must be verbatim
+    # in that source AND url (if any) must match it. Strips fabricated quotes
+    # on real source_ids — the gap that previously broke evidence-bound.
+    src_by_id = {s.id: s for s in ctx.sources}
     kept: list[CandidateRecord] = []
     for c in extracted:
         before = len(c.evidence)
-        c.evidence = [e for e in c.evidence if e.source_id in valid]
+        grounded: list = []
+        for e in c.evidence:
+            s = src_by_id.get(e.source_id)
+            if s is None:
+                continue                              # dangling source_id
+            if not quote_grounded(e.quote, s):
+                continue                              # fabricated / garbled quote
+            if not url_consistent(e.url, s):
+                continue                              # fabricated evidence url
+            grounded.append(e)
+        c.evidence = grounded
         if len(c.evidence) != before:
             ctx.tracer.log_event(
                 ctx.session_id, "citation_strip", "extractor",
-                {"candidate": c.name, "removed": before - len(c.evidence)},
+                {"candidate": c.name, "removed": before - len(c.evidence),
+                 "reason": "dangling source_id / quote not in source / url mismatch"},
             )
         if not c.evidence:
             ctx.tracer.log_event(
                 ctx.session_id, "citation_drop", "extractor",
-                {"candidate": c.name, "reason": "no valid evidence after citation check"},
+                {"candidate": c.name, "reason": "no grounded evidence after quote/url check"},
             )
             continue
         kept.append(c)
