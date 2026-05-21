@@ -16,5 +16,10 @@ venv/
 runs/*
 !runs/.gitkeep
 
+# --- editors & local workspace state ---
+.obsidian/
+.idea/
+.vscode/
+
 # --- os ---
 .DS_Store
