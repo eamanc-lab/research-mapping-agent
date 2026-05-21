@@ -43,6 +43,26 @@
 每一步发生了什么、**用的是真模型还是 mock**、**走的是哪个 provider**——
 trace 都落到 SQLite，整轮可在 UI 重放（见 [可观测性 / Trace](#架构与关键取舍)）。
 
+### 另一张图：HITL 显式入口 + 联系话术草稿矩阵
+
+![候选人推荐报告 · 联系话术 HITL launcher](docs/screenshots/agent_recommend.png)
+
+这张截图佐证题目加分项「**Human-in-the-loop：生成联系话术或发送邮件前需要用户确认**」**真的做了显式 UI 入口**，不是埋在追问框里靠用户猜口令：
+
+- **「联系话术（HITL）」面板**：报告落地后 4 位候选人 × 3 个 channel（email / github / linkedin）
+  一键起草——channel 决定语气与长度（email ≤ 220 字含 Subject，DM ≤ 140 字）
+- **默认 `approved=False`**：起草后弹出**琥珀色待审草稿卡片**（见 agent_demo.png），
+  用户审阅文字 / 直接编辑 / 点「**✅ 确认草稿 · 写入最终报告**」之后，
+  才被 reporter 写进报告「联系话术（人工已确认）」节 +
+  `result.json.outreach[id].approved=true`。**未确认的草稿绝不入报告**——
+  这就是 HITL 闭环在工程上的硬定义
+- **草稿用自然链接而非内部 `[S#]` 标记**：邮件是要被复制出去发给候选人的，
+  `S24` 这种是工程内部 source id 对外人无意义；prompt 强制让 LLM 用
+  `[作品名](URL)` 这种 Markdown 链接，「所见即所发」。报告内部的 `[S#]`
+  仍保留作为可溯源 cite-chip（点击展开证据），与对外发送的草稿是两套语义
+- **底部边界声明**：「本工程不真实发送邮件 — `确认草稿`只是把它写进最终报告 +
+  `result.json.outreach[id]`（approved=true）」——工程边界对评审说清楚，不假装"已发送"
+
 ---
 
 ## 安装与运行
@@ -254,9 +274,10 @@ Orchestrator 在 Agent Loop 里根据情况自行编排（系统提示词只给�
   默认 `approved=False`；自动过滤模型可能编造的非本候选证据 `[S#]`；走 reviewer leg。
 - **`/api/outreach/approve` 端点**（loopback-only）：用户审阅后点确认 → 翻 approved
   + 时间戳 + 可选编辑后正文 → reporter 重新渲染报告，把已确认草稿写进
-  "联系话术（已确认入库）" 节。**未确认绝不入报告**——这就是题目"发送前用户确认"。
-- **UI 待审 card**：thread 里弹出**琥珀色 pending** card + 编辑 textarea + 「确认入库」
-  按钮；点确认 → 变绿叶 `.approved` 态 + 自动 refresh 报告。
+  "联系话术（人工已确认）" 节。**未确认绝不入报告**——这就是题目"发送前用户确认"。
+- **UI 待审 card**：thread 里弹出**琥珀色 pending** card + 编辑 textarea + 「确认草稿」
+  按钮；点确认 → 变绿叶 `.approved` 态 + 自动 refresh 报告。草稿正文用自然 Markdown
+  链接而非内部 `[S#]` 标记（邮件是要复制出去发给候选人的，`S24` 这类 id 对外人无意义）。
 - **真实样例 artifact** `examples/real-sample-2026-05-22/`：真 key 实测快照
   （3 候选 / 80 来源 / 含 fr 翻译）+ README 说明运行条件 + 真实联调暴露的 P2。
   题目"至少一份示例"现在 = MOCK 离线版 + 真实运行版双份。

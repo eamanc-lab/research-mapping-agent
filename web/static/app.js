@@ -257,7 +257,7 @@ async function addLocalizedDocCard(lang) {
    gate for the spec's HITL bonus item. The compose_outreach tool only
    produces a draft (approved=False); only an explicit click here flips
    it to True via /api/outreach/approve, after which the next render of
-   the report includes the draft in the "联系话术（已确认入库）" section. */
+   the report includes the draft in the "联系话术（人工已确认）" section. */
 async function addOutreachCard(detail) {
   if (!currentSid) return;
   const cid = detail.candidate_id;
@@ -325,7 +325,7 @@ async function addOutreachCard(detail) {
 
   // buttons
   const btnRow = el("div", "outreach-btns");
-  const approve = el("button", "btn", "✅ 确认入库（同意发送/转交）");
+  const approve = el("button", "btn", "✅ 确认草稿 · 写入最终报告");
   const cancel = el("button", "ghost", "暂不确认");
   btnRow.appendChild(approve);
   btnRow.appendChild(cancel);
@@ -351,7 +351,7 @@ async function addOutreachCard(detail) {
       card.classList.remove("pending");
       card.classList.add("approved");
       // After-confirm UX:
-      //   - approve button: stay PERMANENTLY locked, swap text to "✅ 已确认入库",
+      //   - approve button: stay PERMANENTLY locked, swap text to "✅ 已确认 · 已写入最终报告",
       //     drop the .btn class so the disabled-spinner CSS no longer spins
       //     forever on accidental re-clicks (the bug you just saw).
       //   - cancel button: hide — there's nothing to "cancel" anymore.
@@ -359,15 +359,15 @@ async function addOutreachCard(detail) {
       //     edits would be silently discarded.
       approve.classList.add("done");
       approve.classList.remove("btn");
-      approve.textContent = "✅ 已确认入库";
+      approve.textContent = "✅ 已确认 · 已写入最终报告";
       approve.disabled = true;
       cancel.style.display = "none";
       ta.readOnly = true;
       meta.querySelector(".outreach-sub").innerHTML =
         `channel=${detail.channel} · ${(ta.value || "").length} 字 · ` +
-        `<b style="color:var(--accent)">✅ 已确认入库</b>` +
+        `<b style="color:var(--accent)">✅ 已确认 · 已写入最终报告</b>` +
         (r.approved_at ? ` · ${r.approved_at}` : "");
-      out.textContent = "已写入最终报告的「联系话术（已确认入库）」节 + " +
+      out.textContent = "已写入最终报告「联系话术（人工已确认）」节 + " +
                         "result.json.outreach[" + cid + "].edited_md。" +
                         "点击中文 doc-card 看更新后的报告（含此话术节）；" +
                         "如需重新起草，对模型说「重新起草 " + (detail.candidate_name || cid) + " 的联系话术」即可。";
@@ -447,7 +447,7 @@ function addOutreachLauncher() {
     '<span class="ol-ico">📧</span>' +
     '<span class="ol-title">联系话术（HITL）</span>' +
     '<span class="ol-sub">为某位候选起草发送前的草稿 · 草稿默认 <b>未确认</b>，' +
-    '需你审阅后点击「确认入库」才会写进报告</span>';
+    '需你审阅后点击「确认草稿」才会写进报告</span>';
   launcher.appendChild(head);
 
   const list = el("div", "ol-list");
@@ -474,7 +474,7 @@ function addOutreachLauncher() {
   launcher.appendChild(list);
 
   const hint = el("div", "ol-hint",
-    "ℹ 本工程不真实发送邮件 — 「确认入库」只是把草稿写到最终报告 + " +
+    "ℹ 本工程不真实发送邮件 — 「确认草稿」只是把它写进最终报告 + " +
     "result.json.outreach[id]（approved=true），" +
     "你可以从中复制内容用现成邮箱客户端发，或自行接 SMTP/API。");
   launcher.appendChild(hint);
@@ -896,7 +896,7 @@ async function resolveFollowAnswer(sid) {
     let fallback;
     if (txt) fallback = txt;
     else if (hadOutreach)
-      fallback = "✅ 已为你起草联系话术草稿。请在上方琥珀色 outreach 卡片中审阅并确认入库（HITL）。";
+      fallback = "✅ 已为你起草联系话术草稿。请在上方琥珀色 outreach 卡片中审阅，点「确认草稿」才会写进最终报告（HITL）。";
     else if (hadTranslate)
       fallback = "✅ 已生成多语言译版。点击上方对应语言的 doc-card 在右侧查看。";
     else if (hadWriteReport)

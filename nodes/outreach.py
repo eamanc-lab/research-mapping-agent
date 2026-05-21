@@ -2,7 +2,7 @@
 *"need user confirmation before generating contact scripts or sending email"*.
 
 The tool only ever PRODUCES a draft (`approved=False`). It does not send
-anything. Only the front-end's explicit "确认入库" click (hitting
+anything. Only the front-end's explicit "确认草稿" click (hitting
 `/api/outreach/approve`) flips approved to True. The reporter renders the
 candidate's "contact playbook" section only for drafts whose `approved=True`
 — that is the actual HITL contract.
@@ -150,7 +150,7 @@ def compose_outreach(ctx, args: ComposeOutreachInput) -> dict:
     return {
         "summary": (f"draft for {cand.name} ready (channel={args.channel}, "
                     f"{len(draft_md)} chars). "
-                    "**待用户确认入库才会出现在最终报告里** — HITL 闭环未关闭"),
+                    "**待用户在 UI 点「确认草稿」后才会写入最终报告** — HITL 闭环未关闭"),
         "model_view": {
             "candidate_id": args.candidate_id,
             "candidate_name": cand.name,

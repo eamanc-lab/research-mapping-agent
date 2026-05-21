@@ -178,7 +178,7 @@ def api_outreach_approve(req: OutreachApproveReq, request: Request):
 
 def _render_with_outreach(report: dict) -> str:
     """Cheap re-render: take the canonical zh-CN report.md if it's already
-    rendered, and tack on an `## 联系话术（已确认入库）` appendix listing every
+    rendered, and tack on an `## 联系话术（人工已确认）` appendix listing every
     approved draft. Avoids reconstructing the whole FinalReport object."""
     from core.schema import FinalReport
     from nodes.reporter import render_markdown

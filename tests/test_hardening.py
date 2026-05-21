@@ -140,14 +140,14 @@ def test_compose_outreach_drafts_with_approved_false_and_filters_citations():
     assert "S1" in draft.citation_ids and "S99" not in draft.citation_ids
     # 3. report rendering does NOT include the draft while unapproved
     md = render_markdown(ctx.report)
-    assert "联系话术（已确认入库）" not in md, (
+    assert "联系话术（人工已确认）" not in md, (
         "unapproved outreach must NOT appear in the report")
 
     # 4. flip approved and re-render → section appears
     draft.approved = True
     draft.approved_at = "2026-05-22T00:00:00Z"
     md2 = render_markdown(ctx.report)
-    assert "联系话术（已确认入库）" in md2
+    assert "联系话术（人工已确认）" in md2
     assert "Alice" in md2
 
 

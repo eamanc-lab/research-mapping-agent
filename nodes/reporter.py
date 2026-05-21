@@ -265,9 +265,9 @@ def render_markdown(r: FinalReport) -> str:
     approved = [d for d in (r.outreach or {}).values() if getattr(d, "approved", False)]
     if approved:
         L.append("")
-        L.append("## 联系话术（已确认入库）")
+        L.append("## 联系话术（人工已确认）")
         L.append("")
-        L.append("> 以下草稿由 `compose_outreach` 工具起草，**已经用户审阅并确认**。"
+        L.append("> 以下草稿由 `compose_outreach` 工具起草，**已经用户审阅并确认**才写进本节。"
                  "未确认的草稿不会出现在此节中。")
         for d in approved:
             body = (d.edited_md or d.draft_md).strip()
