@@ -47,7 +47,26 @@ class LLMResponse(BaseModel):
 # Domain models                                                                #
 # --------------------------------------------------------------------------- #
 
-SourceType = Literal["ddgs", "wikipedia", "github", "mock"]
+SourceType = Literal[
+    "ddgs", "wikipedia", "github", "gitee", "huggingface", "juejin", "arxiv",
+    "mock",
+]
+
+# Prior signal score per source_type — encodes "how directly does this source
+# evidence the person themselves?" Authored artifacts (own repo / own model /
+# own paper / own blog) outrank meta-search results that merely *discuss* the
+# topic. extractor sorts by it; reviewer flags candidates whose evidence is
+# all-low-signal. Not a hard gate — it shapes priority, never silently drops.
+SOURCE_SIGNAL: dict[str, float] = {
+    "github":      0.95,   # owner's own repo + profile + README
+    "huggingface": 0.95,   # author's own model / space / dataset
+    "gitee":       0.90,   # 中文开发者主战场，等价 GitHub
+    "arxiv":       0.85,   # first-author paper = engineering depth signal
+    "juejin":      0.65,   # 中文技术博客主阵地，作者自写
+    "wikipedia":   0.55,   # third-party fact-check; rarely the person
+    "ddgs":        0.40,   # meta-search baseline; topic match ≠ person match
+    "mock":        0.50,   # offline corpus, neutral
+}
 
 
 class SourceDoc(BaseModel):
@@ -61,6 +80,11 @@ class SourceDoc(BaseModel):
     source_type: SourceType
     raw_text: str = ""
     fetched_at: str = ""
+    # Prior signal strength (0-1); used by extractor for ordering and by
+    # reviewer to flag candidates supported only by low-signal sources.
+    # Providers set this when constructing the doc (defaults to the
+    # SOURCE_SIGNAL table value for the source_type).
+    signal_score: float = 0.4
 
 
 class EvidenceSpan(BaseModel):
@@ -127,7 +151,11 @@ class RankedCandidate(BaseModel):
 
 class ReviewVerdict(BaseModel):
     candidate_id: str
-    verdict: Literal["pass", "hallucination", "insufficient_evidence", "over_match"]
+    # "unreviewed": deterministic layer passed but the semantic cross-model
+    # reviewer skipped this candidate or was unavailable — NOT an approval.
+    verdict: Literal[
+        "pass", "hallucination", "insufficient_evidence", "over_match", "unreviewed"
+    ]
     offending_claim: str = ""
     reason: str = ""
     needs_research: bool = False
@@ -142,6 +170,26 @@ class PlannerOutput(BaseModel):
     target_count: int = 5
 
 
+class OutreachDraft(BaseModel):
+    """An HITL-bound outreach draft (cold mail / DM script / call notes) for
+    a single candidate. The challenge's HITL bullet — *"need user
+    confirmation before generating contact scripts or sending email"* —
+    requires that *nothing leaves the system without explicit human
+    approval*. We model that by defaulting `approved=False`; only a deliberate
+    user click flips it to True (see /api/outreach/approve), and the reporter
+    only renders the "contact playbook" section for approved drafts."""
+
+    candidate_id: str
+    candidate_name: str = ""
+    purpose: str = "技术顾问 / 早期候选人邀请"
+    channel: Literal["email", "github", "linkedin", "other"] = "email"
+    draft_md: str = ""                          # the full body the LLM wrote
+    citation_ids: list[str] = Field(default_factory=list)  # which [S#] anchors it leans on
+    approved: bool = False                      # **must stay False until a human clicks confirm**
+    approved_at: str = ""                       # ISO timestamp when approved
+    edited_md: str = ""                         # if the user edited the draft, the final form lives here
+
+
 class FinalReport(BaseModel):
     query: str
     summary: str
@@ -149,3 +197,14 @@ class FinalReport(BaseModel):
     methodology: str = ""
     risks: list[str] = Field(default_factory=list)
     sources: list[SourceDoc] = Field(default_factory=list)
+    # Optional language localizations produced by translate_report (kept
+    # alongside the canonical zh-CN render so a follow-up can pick which to
+    # display without re-running the pipeline). Keys are BCP-47 language tags
+    # (e.g. "en", "ja"); values are the translated Markdown with [S#] markers
+    # preserved verbatim so cross-language citations still resolve.
+    localized_md: dict[str, str] = Field(default_factory=dict)
+    # HITL outreach drafts, keyed by candidate_id. Drafts are written by the
+    # `compose_outreach` tool with `approved=False`; only after a user
+    # explicit confirms (via /api/outreach/approve) does approved flip to
+    # True — that is the spec's "user confirmation before sending email".
+    outreach: dict[str, OutreachDraft] = Field(default_factory=dict)
