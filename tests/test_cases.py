@@ -17,6 +17,7 @@ from core.schema import (
     CandidateRecord,
     EvidenceSpan,
     FinalReport,
+    LLMResponse,
     RankedCandidate,
     SourceDoc,
 )
@@ -61,8 +62,9 @@ def test_case1_happy_path_full_loop():
 # --------------------------------------------------------------------------- #
 def test_case2_insufficient_evidence_triggers_second_search():
     ctx, reg = _bundle_ctx("case2")
-    ctx.add_sources([SourceDoc(id="", url="u1", title="t",
-                               source_type="mock", raw_text="{}")])  # -> S1
+    ctx.add_sources([SourceDoc(  # raw_text now contains both quotes (grounding)
+        id="", url="u1", title="t", source_type="mock",
+        raw_text="OK is solid; subsequently now corroborated by more sources")])  # -> S1
     ok = CandidateRecord(id="c1", name="OK",
                          evidence=[EvidenceSpan(source_id="S1", quote="solid")])
     thin = CandidateRecord(id="c2", name="Thin")  # zero evidence
@@ -111,8 +113,9 @@ def test_case4_session_followup_keeps_context():
 
 def test_case3_hallucination_caught_and_dropped():
     ctx, reg = _bundle_ctx("case3")
-    ctx.add_sources([SourceDoc(id="", url="u1", title="real",
-                               source_type="mock", raw_text="{}")])  # -> S1
+    ctx.add_sources([SourceDoc(  # good's quote is verbatim here; fake cites S99
+        id="", url="u1", title="real", source_type="mock",
+        raw_text="this is a real quote present in the source")])  # -> S1
     good = CandidateRecord(id="g", name="Real",
                            evidence=[EvidenceSpan(source_id="S1", quote="real quote")])
     fake = CandidateRecord(id="b", name="Fabricated",
@@ -129,3 +132,124 @@ def test_case3_hallucination_caught_and_dropped():
     ids = [rc.candidate.id for rc in ctx.report.ranked_candidates]
     assert "b" not in ids and "g" in ids
     assert any(e["kind"] == "report_drop" for e in ctx.tracer.get_events("case3"))
+
+
+def test_case5_fabricated_quote_on_real_source_is_stripped():
+    """P0-1 grounding: a candidate that cites a REAL source_id but with a
+    quote that does NOT appear in that source must be dropped; a candidate
+    whose quote IS verbatim in the source survives. (Closes the gap where
+    'deterministic citation check' only verified source_id existence.)"""
+    import json
+
+    ctx, reg = _bundle_ctx("case5")
+    ctx.add_sources([SourceDoc(id="", url="https://example.com/a",
+                               title="Alice", source_type="mock",
+                               raw_text="Alice ships a production RAG agent with tests.")])  # -> S1
+    scripted = json.dumps({"candidates": [
+        {"id": "real", "name": "Grounded",
+         "evidence": [{"source_id": "S1",
+                       "quote": "Alice ships a production RAG agent with tests.",
+                       "url": "https://example.com/a"}]},
+        {"id": "fake", "name": "Fabricated",
+         "evidence": [{"source_id": "S1",          # real id …
+                       "quote": "Bob single-handedly invented AGI in 2031.",  # … fabricated quote
+                       "url": ""}]},
+    ]}, ensure_ascii=False)
+    ctx.bundle.main = MockLLMClient(scripted=[LLMResponse(text=scripted)])
+
+    reg.dispatch("extract_candidates", {"max_candidates": 10}, ctx)
+
+    ids = {c.id for c in ctx.candidates}
+    assert "real" in ids, "verbatim-grounded quote must survive"
+    assert "fake" not in ids, "fabricated quote on a real source_id must be dropped"
+    kinds = [e["kind"] for e in ctx.tracer.get_events("case5")]
+    assert "citation_drop" in kinds
+
+
+def test_case6_ranker_evidence_ids_validated_and_missing_dim_explicit():
+    """P0-2: a dimension whose evidence_ids don't belong to the candidate is
+    stripped + down-weighted + annotated (can't inflate the total); a missing
+    dimension is recorded as an explicit annotated 0, never a silent 0."""
+    import json
+
+    from core.schema import DIMENSIONS
+
+    ctx, reg = _bundle_ctx("case6")
+    ctx.add_sources([SourceDoc(id="", url="u", source_type="mock",
+                               raw_text="grounded")])  # -> S1
+    ctx.candidates = [CandidateRecord(
+        id="x", name="X", confidence="high",
+        evidence=[EvidenceSpan(source_id="S1", quote="grounded")])]
+    scripted = json.dumps({"scored": [{
+        "candidate_id": "x", "recommendation_reason": "because",
+        "dimension_scores": [
+            {"dimension": "direction_match", "score": 90, "reason": "dm",
+             "evidence_ids": ["S99"]},                       # not this candidate's
+            {"dimension": "engineering_depth", "score": 80, "reason": "ed",
+             "evidence_ids": ["S1"]},                          # valid
+        ]}]}, ensure_ascii=False)                              # 3 dims missing
+    ctx.bundle.main = MockLLMClient(scripted=[LLMResponse(text=scripted)])
+
+    reg.dispatch("score_and_rank", {}, ctx)
+
+    assert len(ctx.ranked) == 1 and ctx.ranked[0].candidate.id == "x"
+    dims = {d.dimension: d for d in ctx.ranked[0].dimension_scores}
+    assert set(dims) == set(DIMENSIONS), "all 5 dims present, none silently dropped"
+    assert dims["direction_match"].evidence_ids == []
+    assert dims["direction_match"].score == 54.0          # 90 × 0.6 penalty
+    assert "无可溯源证据" in dims["direction_match"].reason
+    assert dims["engineering_depth"].evidence_ids == ["S1"]
+    assert dims["engineering_depth"].score == 80.0
+    for miss in ("risk_management", "work_habits", "influence_evidence"):
+        assert dims[miss].score == 0.0 and "缺维度" in dims[miss].reason
+    assert "缺维度" in ctx.ranked[0].recommendation_reason
+    assert any(e["kind"] == "score_evidence_strip"
+               for e in ctx.tracer.get_events("case6"))
+
+
+def _ranked_one(sid):
+    """ctx with a single grounded ranked candidate, ready for review."""
+    ctx, reg = _bundle_ctx(sid)
+    ctx.add_sources([SourceDoc(id="", url="u", source_type="mock",
+                               raw_text="Carol leads a real project")])  # -> S1
+    cand = CandidateRecord(id="c", name="Carol",
+                           evidence=[EvidenceSpan(source_id="S1",
+                                                  quote="Carol leads a real project")])
+    ctx.candidates = [cand]
+    ctx.ranked = [RankedCandidate(candidate=cand)]
+    return ctx, reg
+
+
+def test_case7_reviewer_fail_closed_marks_unreviewed_never_pass():
+    """P0-3: a candidate the semantic reviewer skips, or any candidate when
+    the reviewer LLM errors, must be `unreviewed` (NOT `pass`) — silence is
+    never approval. Deterministic layer having passed is not enough."""
+    import json
+
+    # (a) reviewer returns valid JSON but omits the candidate -> unreviewed
+    ctx, reg = _ranked_one("case7a")
+    ctx.bundle.reviewer = MockLLMClient(
+        scripted=[LLMResponse(text=json.dumps({"verdicts": []}))])
+    reg.dispatch("review_candidates", {}, ctx)
+    v = {x.candidate_id: x for x in ctx.reviews}["c"]
+    assert v.verdict == "unreviewed" and v.verdict != "pass"
+    assert any(e["kind"] == "reviewer_skipped"
+               for e in ctx.tracer.get_events("case7a"))
+
+    # (b) reviewer LLM unparseable -> exception -> unreviewed (not pass)
+    ctx2, reg2 = _ranked_one("case7b")
+    ctx2.bundle.reviewer = MockLLMClient(scripted=[
+        LLMResponse(text="NOT JSON AT ALL"),
+        LLMResponse(text="STILL NOT JSON"),
+    ])
+    reg2.dispatch("review_candidates", {}, ctx2)
+    v2 = {x.candidate_id: x for x in ctx2.reviews}["c"]
+    assert v2.verdict == "unreviewed" and v2.verdict != "pass"
+    assert any(e["kind"] == "reviewer_llm_failed"
+               for e in ctx2.tracer.get_events("case7b"))
+
+    # reporter keeps an unreviewed candidate but down-grades + annotates it
+    reg2.dispatch("write_report", {}, ctx2)
+    rc = ctx2.report.ranked_candidates[0]
+    assert rc.candidate.confidence == "low"
+    assert any("未完成语义复核" in r for r in rc.candidate.risks)

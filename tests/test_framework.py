@@ -86,14 +86,18 @@ def test_dead_loop_valve_breaks_repeated_identical_calls():
 
 
 def test_factory_mock_mode_reflects_main_only(monkeypatch):
-    """Regression: a missing reviewer (OpenAI) key must NOT force the whole
-    system into mock — it only disables cross-model review. Search providers
-    key off mock_mode, so conflating the two silently disabled real search."""
+    """Regression: a missing reviewer key must NOT force the whole system into
+    mock — it only disables cross-model review. Search providers key off
+    mock_mode, so conflating the two silently disabled real search.
+
+    Strip every known reviewer-side env var (any of them satisfies the
+    configured reviewer provider) so the assertion holds regardless of which
+    provider is selected in config.yaml today (openai/gemini/...)."""
     cfg = load_config()
     tr = TraceStore(tempfile.mktemp(suffix=".db"))
 
-    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    for k in ("DASHSCOPE_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
     b = build_bundle(cfg, tr)
     assert b.mock_mode is True and b.reviewer_mock is True
 
